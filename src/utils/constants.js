@@ -11,9 +11,9 @@ export const APP_ROUTES = {
 };
 
 export const SITE_METADATA = {
-  defaultTitle: 'VJ Tax Consultancy Private Limited | Tax & Corporate Advisory',
+  defaultTitle: 'VJ Tax Consultancy Private Limited | Business Compliance Made Simple',
   titleTemplate: '%s | VJ Tax Consultancy Pvt Ltd',
   defaultDescription:
-    'Comprehensive Indian Direct & Indirect Taxation, GST Compliance, Company Incorporation, Bookkeeping, and Virtual CFO Advisory Services.',
+    'VJ Tax Consultancy Private Limited - Your Compliance Partner for a Brighter Tomorrow. Expert Income Tax, GST filing, SPICe+ Company Incorporation, MSME, FSSAI licenses, and Financial Consultancy across India.',
   siteUrl: 'https://vjtaxconsultancy.com',
 };

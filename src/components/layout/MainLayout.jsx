@@ -9,7 +9,8 @@ import './MainLayout.css';
 
 /**
  * Main Application Layout
- * Provides persistent header, footer, mobile drawer, and handles scroll-to-top on route changes.
+ * Provides persistent header, footer, mobile drawer, accessible skip-link,
+ * and handles automatic scroll-to-top on route changes.
  */
 export function MainLayout() {
   useScrollToTop();
@@ -17,6 +18,11 @@ export function MainLayout() {
 
   return (
     <div className="app-layout">
+      {/* Accessibility Skip Link */}
+      <a href="#main-content" className="skip-link">
+        Skip to main content
+      </a>
+
       <Header onMobileMenuToggle={toggle} />
       <MobileMenu isOpen={isOpen} onClose={close} />
 

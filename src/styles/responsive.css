@@ -9,7 +9,7 @@
 }
 
 .hide-mobile {
-  display: none;
+  display: none !important;
 }
 
 /* Tablet: min-width 640px */
@@ -30,7 +30,7 @@
   }
 
   .hide-desktop {
-    display: none;
+    display: none !important;
   }
 
   .hide-mobile {

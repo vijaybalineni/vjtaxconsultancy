@@ -1,38 +1,65 @@
-import React from 'react';
+import React, { lazy, Suspense } from 'react';
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import { HelmetProvider } from 'react-helmet-async';
 import { ErrorBoundary } from '@/components/common/ErrorBoundary';
 import { MainLayout } from '@/components/layout/MainLayout';
 
-// Page Views
+// Eagerly load HomePage for instantaneous First Contentful Paint
 import { HomePage } from '@/pages/Home/HomePage';
-import { AboutPage } from '@/pages/About/AboutPage';
-import { ServicesPage } from '@/pages/Services/ServicesPage';
-import { ServiceDetailPage } from '@/pages/Services/ServiceDetailPage';
-import { ContactPage } from '@/pages/Contact/ContactPage';
-import { PrivacyPolicyPage } from '@/pages/PrivacyPolicy/PrivacyPolicyPage';
-import { NotFoundPage } from '@/pages/NotFound/NotFoundPage';
+
+// Lazy-load subpages for optimal initial bundle performance
+const AboutPage = lazy(() =>
+  import('@/pages/About/AboutPage').then((m) => ({ default: m.AboutPage }))
+);
+const ServicesPage = lazy(() =>
+  import('@/pages/Services/ServicesPage').then((m) => ({ default: m.ServicesPage }))
+);
+const ServiceDetailPage = lazy(() =>
+  import('@/pages/Services/ServiceDetailPage').then((m) => ({ default: m.ServiceDetailPage }))
+);
+const ContactPage = lazy(() =>
+  import('@/pages/Contact/ContactPage').then((m) => ({ default: m.ContactPage }))
+);
+const PrivacyPolicyPage = lazy(() =>
+  import('@/pages/PrivacyPolicy/PrivacyPolicyPage').then((m) => ({ default: m.PrivacyPolicyPage }))
+);
+const NotFoundPage = lazy(() =>
+  import('@/pages/NotFound/NotFoundPage').then((m) => ({ default: m.NotFoundPage }))
+);
+
+/**
+ * Minimal Loading Indicator for Lazy Transitions
+ */
+function RouteLoadingFallback() {
+  return (
+    <div className="route-fallback" aria-live="polite" aria-busy="true">
+      <div className="btn__spinner" />
+    </div>
+  );
+}
 
 /**
  * Root Application Component
- * Configures Helmet SEO provider, Error Boundary, and React Router routes.
+ * Configures Helmet SEO provider, Error Boundary, route-based code splitting, and routes.
  */
 export function App() {
   return (
     <HelmetProvider>
       <ErrorBoundary>
         <BrowserRouter>
-          <Routes>
-            <Route path="/" element={<MainLayout />}>
-              <Route index element={<HomePage />} />
-              <Route path="about" element={<AboutPage />} />
-              <Route path="services" element={<ServicesPage />} />
-              <Route path="services/:slug" element={<ServiceDetailPage />} />
-              <Route path="contact" element={<ContactPage />} />
-              <Route path="privacy-policy" element={<PrivacyPolicyPage />} />
-              <Route path="*" element={<NotFoundPage />} />
-            </Route>
-          </Routes>
+          <Suspense fallback={<RouteLoadingFallback />}>
+            <Routes>
+              <Route path="/" element={<MainLayout />}>
+                <Route index element={<HomePage />} />
+                <Route path="about" element={<AboutPage />} />
+                <Route path="services" element={<ServicesPage />} />
+                <Route path="services/:slug" element={<ServiceDetailPage />} />
+                <Route path="contact" element={<ContactPage />} />
+                <Route path="privacy-policy" element={<PrivacyPolicyPage />} />
+                <Route path="*" element={<NotFoundPage />} />
+              </Route>
+            </Routes>
+          </Suspense>
         </BrowserRouter>
       </ErrorBoundary>
     </HelmetProvider>

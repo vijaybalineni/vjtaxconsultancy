@@ -266,6 +266,14 @@
   text-align: right;
 }
 
+/* Route Transition Spinner Fallback */
+.route-fallback {
+  min-height: 60vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
 /* Screen Reader Only */
 .sr-only {
   position: absolute;
