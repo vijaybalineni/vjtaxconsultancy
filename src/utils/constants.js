@@ -15,5 +15,5 @@ export const SITE_METADATA = {
   titleTemplate: '%s | VJ Tax Consultancy Pvt Ltd',
   defaultDescription:
     'VJ Tax Consultancy Private Limited - Your Compliance Partner for a Brighter Tomorrow. Expert Income Tax, GST filing, SPICe+ Company Incorporation, MSME, FSSAI licenses, and Financial Consultancy across India.',
-  siteUrl: 'https://vjtaxconsultancy.com',
+  siteUrl: import.meta.env?.VITE_SITE_URL || 'http://vjtaxconsultancypvtltd.in',
 };

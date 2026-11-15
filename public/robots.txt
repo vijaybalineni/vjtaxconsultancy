@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://vjtaxconsultancy.com/sitemap.xml
+Sitemap: http://vjtaxconsultancypvtltd.in/sitemap.xml
