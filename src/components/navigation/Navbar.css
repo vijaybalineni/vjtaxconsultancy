@@ -63,9 +63,11 @@
 .navbar__dropdown {
   position: absolute;
   top: calc(100% + var(--space-2));
-  left: -120px;
+  left: 50%;
+  transform: translateX(-50%) translateY(8px);
   width: 680px;
-  background-color: rgba(255, 255, 255, 0.95);
+  max-width: calc(100vw - 32px);
+  background-color: rgba(255, 255, 255, 0.98);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
   border-radius: var(--radius-xl);
@@ -78,16 +80,26 @@
   gap: var(--space-6);
   opacity: 0;
   visibility: hidden;
-  transform: translateY(8px);
-  transition: all var(--transition-normal);
+  transition: opacity var(--transition-normal), transform var(--transition-normal), visibility var(--transition-normal);
   pointer-events: none;
+}
+
+/* Invisible hover bridge to prevent premature closing when moving mouse into dropdown */
+.navbar__dropdown::before {
+  content: '';
+  position: absolute;
+  top: -12px;
+  left: 0;
+  right: 0;
+  height: 12px;
+  background: transparent;
 }
 
 .navbar__item:hover .navbar__dropdown,
 .navbar__item--open .navbar__dropdown {
   opacity: 1;
   visibility: visible;
-  transform: translateY(0);
+  transform: translateX(-50%) translateY(0);
   pointer-events: auto;
 }
 

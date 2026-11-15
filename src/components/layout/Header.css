@@ -18,11 +18,18 @@
 
 /* Minimalist Top Info Strip (Apple Sub-Header) */
 .site-header__topbar {
+  display: none;
   background-color: #111827;
   color: #9CA3AF;
   font-size: 0.75rem;
   padding: 0.35rem 0;
   letter-spacing: -0.01em;
+}
+
+@media (min-width: 1024px) {
+  .site-header__topbar {
+    display: block;
+  }
 }
 
 .site-header__topbar-inner {
@@ -178,6 +185,25 @@
   gap: var(--space-3);
 }
 
+/* Desktop Navigation and CTA Visibility */
+.site-header__nav {
+  display: none;
+}
+
+.site-header__cta {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .site-header__nav {
+    display: block;
+  }
+
+  .site-header__cta {
+    display: inline-flex;
+  }
+}
+
 .site-header__mobile-toggle {
   display: flex;
   align-items: center;
@@ -197,6 +223,6 @@
 
 @media (min-width: 1024px) {
   .site-header__mobile-toggle {
-    display: none;
+    display: none !important;
   }
 }

@@ -31,7 +31,7 @@ export function Header({ onMobileMenuToggle }) {
   return (
     <header className={`site-header ${isScrolled ? 'site-header--scrolled' : ''}`}>
       {/* Top Notification / Contact Strip */}
-      <div className="site-header__topbar hide-mobile">
+      <div className="site-header__topbar">
         <div className="container site-header__topbar-inner">
           <div className="site-header__topbar-left">
             <div className="site-header__topbar-item">
@@ -90,14 +90,14 @@ export function Header({ onMobileMenuToggle }) {
             </div>
           </Link>
 
-          <Navbar className="hide-mobile" />
+          <Navbar className="site-header__nav" />
 
           <div className="site-header__actions">
             <Button
               to="/contact"
               variant="primary"
               size="sm"
-              className="hide-mobile"
+              className="site-header__cta"
             >
               Get Consultation
             </Button>
