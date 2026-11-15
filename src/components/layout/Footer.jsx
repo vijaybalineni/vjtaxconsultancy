@@ -5,7 +5,7 @@ import { COMPANY_INFO } from '@/data/company';
 import { FOOTER_SECTIONS } from '@/data/navigation';
 import { Button } from '@/components/buttons/Button';
 import { getWhatsAppLink } from '@/utils/helpers';
-import logoSvg from '@/assets/logos/logo.svg';
+import logoImg from '@/assets/logos/vj-logo.png';
 import './Footer.css';
 
 /**
@@ -26,11 +26,19 @@ export function Footer() {
           {/* Column 1: Brand & Synopsis */}
           <div className="site-footer__col-brand">
             <Link to="/" aria-label="VJ Tax Consultancy Home" className="site-footer__brand-link">
-              <img
-                src={logoSvg}
-                alt="VJ Tax Consultancy Private Limited"
-                className="site-footer__logo"
-              />
+              <div className="site-footer__brand-wrap">
+                <img
+                  src={logoImg}
+                  alt="VJ Tax Consultancy Logo"
+                  className="site-footer__logo"
+                  width="44"
+                  height="44"
+                />
+                <div className="site-footer__brand-text">
+                  <span className="site-footer__brand-title">VJ TAX CONSULTANCY</span>
+                  <span className="site-footer__brand-subtitle">PRIVATE LIMITED</span>
+                </div>
+              </div>
             </Link>
             <div className="site-footer__tagline">{COMPANY_INFO.tagline}</div>
             <p className="site-footer__desc">

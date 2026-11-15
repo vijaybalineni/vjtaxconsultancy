@@ -5,11 +5,12 @@ import { NAV_LINKS, SERVICE_NAV_CATEGORIES } from '@/data/navigation';
 import { COMPANY_INFO } from '@/data/company';
 import { Button } from '@/components/buttons/Button';
 import { getWhatsAppLink } from '@/utils/helpers';
+import logoImg from '@/assets/logos/vj-logo.png';
 import './MobileMenu.css';
 
 /**
  * Mobile Navigation Drawer Component
- * Liquid drawer with smooth transition, clean typography, and quick consultation shortcuts.
+ * Liquid drawer with smooth transition, official VJ logo, clean typography, and quick consultation shortcuts.
  */
 export function MobileMenu({ isOpen, onClose }) {
   const [servicesExpanded, setServicesExpanded] = useState(false);
@@ -35,8 +36,17 @@ export function MobileMenu({ isOpen, onClose }) {
       >
         <div className="mobile-menu__header">
           <div className="mobile-menu__brand-info">
-            <div className="mobile-menu__brand-name">VJ TAX CONSULTANCY</div>
-            <div className="mobile-menu__brand-sub">Business Compliance Made Simple</div>
+            <img
+              src={logoImg}
+              alt="VJ Tax Consultancy Logo"
+              className="mobile-menu__logo"
+              width="36"
+              height="36"
+            />
+            <div>
+              <div className="mobile-menu__brand-name">VJ TAX CONSULTANCY</div>
+              <div className="mobile-menu__brand-sub">PRIVATE LIMITED</div>
+            </div>
           </div>
           <button
             type="button"

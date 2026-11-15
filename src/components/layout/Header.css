@@ -121,17 +121,54 @@
 .site-header__brand {
   display: flex;
   align-items: center;
+  gap: var(--space-3);
   text-decoration: none;
 }
 
 .site-header__logo {
-  height: 40px;
+  height: 42px;
   width: auto;
+  object-fit: contain;
+  transition: transform var(--transition-fast);
+}
+
+.site-header__brand:hover .site-header__logo {
+  transform: scale(1.04);
+}
+
+.site-header__brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+
+.site-header__brand-title {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  letter-spacing: -0.02em;
+}
+
+.site-header__brand-subtitle {
+  font-size: 0.625rem;
+  font-weight: 600;
+  color: var(--color-primary);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 
 @media (max-width: 767px) {
   .site-header__logo {
-    height: 34px;
+    height: 36px;
+  }
+  .site-header__brand-title {
+    font-size: 0.95rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .site-header__brand-subtitle {
+    display: none;
   }
 }
 

@@ -1,17 +1,17 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { Phone, MessageSquare, Menu, ShieldCheck } from 'lucide-react';
+import { Phone, MessageSquare, Menu } from 'lucide-react';
 import { COMPANY_INFO } from '@/data/company';
 import { Navbar } from '@/components/navigation/Navbar';
 import { Button } from '@/components/buttons/Button';
 import { getWhatsAppLink } from '@/utils/helpers';
-import logoSvg from '@/assets/logos/logo.svg';
+import logoImg from '@/assets/logos/vj-logo.png';
 import './Header.css';
 
 /**
  * Site Header Component
- * Apple-inspired frosted glass navigation bar with refined announcement strip,
- * accessible desktop mega-dropdown, and responsive mobile drawer trigger.
+ * Apple-inspired frosted glass navigation bar with official VJ emblem logo,
+ * refined announcement strip, accessible desktop mega-dropdown, and mobile drawer trigger.
  */
 export function Header({ onMobileMenuToggle }) {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -36,7 +36,7 @@ export function Header({ onMobileMenuToggle }) {
           <div className="site-header__topbar-left">
             <div className="site-header__topbar-item">
               <span className="site-header__topbar-badge">
-                <span className="status-dot" aria-hidden="true"></span>
+                <span className="status-dot" aria-hidden="true" />
                 <span>PAN INDIA SERVICE</span>
               </span>
               <span className="site-header__topbar-text">
@@ -78,10 +78,16 @@ export function Header({ onMobileMenuToggle }) {
         <div className="container site-header__main-inner">
           <Link to="/" className="site-header__brand" aria-label="VJ Tax Consultancy Home">
             <img
-              src={logoSvg}
-              alt="VJ Tax Consultancy Private Limited"
+              src={logoImg}
+              alt="VJ Tax Consultancy Logo"
               className="site-header__logo"
+              width="42"
+              height="42"
             />
+            <div className="site-header__brand-text">
+              <span className="site-header__brand-title">VJ TAX CONSULTANCY</span>
+              <span className="site-header__brand-subtitle">PRIVATE LIMITED</span>
+            </div>
           </Link>
 
           <Navbar className="hide-mobile" />
