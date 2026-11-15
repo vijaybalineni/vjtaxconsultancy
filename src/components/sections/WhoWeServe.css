@@ -59,7 +59,7 @@
 
 .audience-tile:hover .audience-tile__icon-wrap {
   background-color: var(--color-primary);
-  color: var(--color-white);
+  color: #FFFFFF;
 }
 
 .audience-tile__title {
