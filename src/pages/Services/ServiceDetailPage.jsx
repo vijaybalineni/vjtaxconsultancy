@@ -14,10 +14,21 @@ import { SectionHeader } from '@/components/common/SectionHeader';
 import { FAQSection } from '@/components/sections/FAQSection';
 import { ContactForm } from '@/components/forms/ContactForm';
 import { Button } from '@/components/buttons/Button';
+import { NotFoundPage } from '@/pages/NotFound/NotFoundPage';
 import { SERVICES_DATA } from '@/data/services';
 import { COMPANY_INFO } from '@/data/company';
 import { getWhatsAppLink } from '@/utils/helpers';
 import './ServiceDetailPage.css';
+
+// Friendly URL aliases for common queries
+const SLUG_ALIASES = {
+  'income-tax': 'income-tax-returns',
+  'income-tax-filing': 'income-tax-returns',
+  'itr': 'income-tax-returns',
+  'gst': 'gst-returns',
+  'gst-filing': 'gst-returns',
+  'company': 'company-registration',
+};
 
 /**
  * ServiceDetailPage Component
@@ -27,12 +38,17 @@ import './ServiceDetailPage.css';
 export function ServiceDetailPage() {
   const { slug } = useParams();
 
+  // Handle common shorthand aliases
+  if (slug && SLUG_ALIASES[slug]) {
+    return <Navigate to={`/services/${SLUG_ALIASES[slug]}`} replace />;
+  }
+
   // Find matching service in centralized catalog
   const service = SERVICES_DATA.find((s) => s.slug === slug || s.id === slug);
 
-  // Fallback to services catalog if invalid slug
+  // Render 404 page if invalid service slug
   if (!service) {
-    return <Navigate to="/services" replace />;
+    return <NotFoundPage />;
   }
 
   const {
