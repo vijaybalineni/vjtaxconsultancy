@@ -1,0 +1,97 @@
+.cta-outer {
+  padding-top: var(--space-12);
+  padding-bottom: var(--space-20);
+}
+
+.cta-capsule {
+  background-color: var(--bg-dark);
+  border-radius: var(--radius-2xl);
+  padding: var(--space-16) var(--space-8);
+  color: var(--text-inverse);
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 20px 48px -12px rgba(17, 24, 39, 0.25);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* Subtle Apple Ambient Aura */
+.cta-capsule__aura {
+  position: absolute;
+  top: -50%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 600px;
+  height: 350px;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(16, 185, 129, 0.15) 0%,
+    rgba(4, 120, 87, 0.05) 50%,
+    transparent 70%
+  );
+  pointer-events: none;
+}
+
+.cta-capsule__content {
+  max-width: 680px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.cta-capsule__title {
+  color: var(--text-inverse);
+  font-size: var(--font-size-3xl);
+  font-weight: 700;
+  margin-top: var(--space-4);
+  margin-bottom: var(--space-4);
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+}
+
+.cta-capsule__desc {
+  color: var(--text-inverse-muted);
+  font-size: var(--font-size-base);
+  line-height: var(--leading-relaxed);
+  margin-bottom: var(--space-8);
+}
+
+.cta-capsule__actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  justify-content: center;
+  align-items: center;
+  margin-bottom: var(--space-8);
+  width: 100%;
+}
+
+@media (min-width: 640px) {
+  .cta-capsule__actions {
+    flex-direction: row;
+    width: auto;
+  }
+}
+
+.cta-capsule__trust-note {
+  font-size: 0.75rem;
+  color: #9CA3AF;
+  letter-spacing: -0.01em;
+}
+
+.cta-capsule__trust-note a {
+  color: var(--text-inverse);
+  font-weight: 600;
+  transition: color var(--transition-fast);
+}
+
+.cta-capsule__trust-note a:hover {
+  color: var(--color-secondary-light);
+}
+
+.cta-capsule__trust-sub {
+  color: #6B7280;
+}

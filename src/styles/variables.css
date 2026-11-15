@@ -1,0 +1,118 @@
+/**
+ * VJ Tax Consultancy Private Limited - Design Tokens
+ * Apple-Inspired Minimalist Design System
+ * 
+ * Palette:
+ * - Canvas: Warm off-white (#FBFBFD) & light neutral grey (#F5F5F7)
+ * - Surface: Pure white (#FFFFFF)
+ * - Text: Apple Charcoal (#1D1D1F) & Muted Grey (#6E6E73)
+ * - Brand Accent: Sophisticated Emerald (#047857) & Vibrant (#059669)
+ * - Secondary Accent: Subtle Mint (#10B981)
+ */
+
+:root {
+  /* Canvas & Backgrounds */
+  --bg-body: #FBFBFD;
+  --bg-surface: #FFFFFF;
+  --bg-surface-alt: #F5F5F7;
+  --bg-surface-elevated: #FFFFFF;
+  --bg-dark: #111827;
+  --bg-dark-secondary: #0B0F19;
+
+  /* Typography Colors */
+  --text-primary: #1D1D1F;
+  --text-secondary: #6E6E73;
+  --text-muted: #86868B;
+  --text-light: #A1A1A6;
+  --text-inverse: #FFFFFF;
+  --text-inverse-muted: #D1D5DB;
+
+  /* Brand Accents - Restrained Emerald & Mint */
+  --color-primary: #047857;          /* Refined Emerald */
+  --color-primary-dark: #065F46;     /* Deep Forest */
+  --color-primary-deep: #064E3B;     /* Obsidian Emerald */
+  --color-primary-light: #059669;    /* Bright Emerald */
+  --color-primary-50: #ECFDF5;       /* Ultra-soft tint */
+  --color-primary-100: #D1FAE5;      /* Soft mint wash */
+  --color-primary-200: #A7F3D0;      /* Accent tint */
+
+  /* Secondary Accent - Fresh Mint */
+  --color-secondary: #10B981;
+  --color-secondary-light: #34D399;
+  --color-secondary-dark: #059669;
+
+  /* Subtle Accent / Pill Highlights */
+  --color-accent: #047857;
+  --color-accent-hover: #065F46;
+  --color-accent-light: #ECFDF5;
+  --color-accent-border: #D1FAE5;
+  --color-mint-glow: rgba(16, 185, 129, 0.2);
+
+  /* Hairlines & Borders */
+  --border-hairline: rgba(0, 0, 0, 0.07);
+  --border-light: #E5E7EB;
+  --border-medium: #D1D5DB;
+  --border-dark: rgba(255, 255, 255, 0.12);
+  --border-accent: rgba(4, 120, 87, 0.2);
+
+  /* Status / Functional */
+  --color-success: #059669;
+  --color-success-bg: #ECFDF5;
+  --color-warning: #D97706;
+  --color-warning-bg: #FFFBEB;
+  --color-error: #DC2626;
+  --color-error-bg: #FEF2F2;
+
+  /* Spacing Scale (8pt grid basis) */
+  --space-1: 0.25rem;   /* 4px */
+  --space-2: 0.5rem;    /* 8px */
+  --space-3: 0.75rem;   /* 12px */
+  --space-4: 1rem;      /* 16px */
+  --space-5: 1.25rem;   /* 20px */
+  --space-6: 1.5rem;    /* 24px */
+  --space-8: 2rem;      /* 32px */
+  --space-10: 2.5rem;   /* 40px */
+  --space-12: 3rem;     /* 48px */
+  --space-16: 4rem;     /* 64px */
+  --space-20: 5rem;     /* 80px */
+  --space-24: 6rem;     /* 96px */
+  --space-32: 8rem;     /* 128px */
+
+  /* Layout Max Widths */
+  --container-max: 1200px;
+  --container-narrow: 840px;
+  --header-height: 72px;
+  --header-height-mobile: 64px;
+
+  /* Border Radii (Apple-inspired curves) */
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 22px;
+  --radius-2xl: 28px;
+  --radius-full: 980px;
+
+  /* Apple-Style Soft Ambient Shadows */
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.03);
+  --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.04);
+  --shadow-md: 0 4px 14px rgba(0, 0, 0, 0.05);
+  --shadow-lg: 0 10px 28px rgba(0, 0, 0, 0.06);
+  --shadow-xl: 0 20px 40px rgba(0, 0, 0, 0.08);
+  --shadow-card: 0 2px 10px rgba(0, 0, 0, 0.03), 0 1px 2px rgba(0, 0, 0, 0.02);
+  --shadow-card-hover: 0 14px 36px rgba(0, 0, 0, 0.08), 0 2px 6px rgba(0, 0, 0, 0.03);
+  --shadow-floating: 0 16px 48px rgba(0, 0, 0, 0.09);
+
+  /* Transitions (Apple fluid easing) */
+  --transition-fast: 180ms cubic-bezier(0.25, 0.1, 0.25, 1);
+  --transition-normal: 280ms cubic-bezier(0.25, 0.1, 0.25, 1);
+  --transition-slow: 450ms cubic-bezier(0.25, 0.1, 0.25, 1);
+
+  /* Z-Index Hierarchy */
+  --z-base: 1;
+  --z-dropdown: 100;
+  --z-sticky: 500;
+  --z-header: 1000;
+  --z-overlay: 1050;
+  --z-modal: 1100;
+}

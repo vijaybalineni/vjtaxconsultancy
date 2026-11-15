@@ -1,0 +1,144 @@
+.about-story {
+  background-color: var(--bg-surface-alt);
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.about-story__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-12);
+  align-items: center;
+}
+
+@media (min-width: 1024px) {
+  .about-story__grid {
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: var(--space-16);
+  }
+}
+
+.about-story__narrative {
+  display: flex;
+  flex-direction: column;
+}
+
+.about-story__heading {
+  font-size: var(--font-size-3xl);
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+  margin-top: var(--space-4);
+  margin-bottom: var(--space-5);
+}
+
+.about-story__lead {
+  font-size: var(--font-size-md);
+  color: var(--text-primary);
+  line-height: var(--leading-relaxed);
+  margin-bottom: var(--space-4);
+}
+
+.about-story__body {
+  font-size: var(--font-size-sm);
+  color: var(--text-secondary);
+  line-height: var(--leading-relaxed);
+  margin-bottom: var(--space-8);
+}
+
+.about-story__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+/* Right Column: Architectural Credentials Capsule */
+.about-story__card {
+  background: var(--bg-surface);
+  border-radius: var(--radius-2xl);
+  border: 1px solid var(--border-hairline);
+  box-shadow: 0 12px 32px -8px rgba(0, 0, 0, 0.05);
+  padding: var(--space-8);
+}
+
+.about-story__card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: var(--space-4);
+  margin-bottom: var(--space-6);
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.about-story__card-title {
+  font-size: var(--font-size-sm);
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: -0.01em;
+}
+
+.about-story__card-sub {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+.about-story__card-items {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  margin-bottom: var(--space-6);
+}
+
+.about-story__card-item {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-4);
+}
+
+.about-story__item-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-md);
+  background-color: var(--color-primary-50);
+  color: var(--color-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.about-story__item-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.about-story__item-title {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 2px;
+}
+
+.about-story__item-desc {
+  font-size: 0.775rem;
+  color: var(--text-secondary);
+  line-height: var(--leading-relaxed);
+}
+
+.about-story__card-footer {
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--border-hairline);
+}
+
+.about-story__footer-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--color-primary);
+}
+
+.about-story__pill-check {
+  color: var(--color-primary);
+}

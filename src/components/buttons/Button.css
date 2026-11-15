@@ -1,0 +1,165 @@
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  font-family: var(--font-sans);
+  font-weight: 500;
+  border-radius: var(--radius-full);
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all var(--transition-fast);
+  line-height: var(--leading-none);
+  border: 1px solid transparent;
+  letter-spacing: -0.01em;
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+.btn:disabled,
+.btn--loading {
+  opacity: 0.6;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* Sizes (Apple Ergonomics) */
+.btn--sm {
+  padding: 0.5rem 1rem;
+  font-size: var(--font-size-xs);
+  height: 36px;
+}
+
+.btn--md {
+  padding: 0.65rem 1.4rem;
+  font-size: var(--font-size-sm);
+  height: 42px;
+}
+
+.btn--lg {
+  padding: 0.85rem 1.85rem;
+  font-size: var(--font-size-base);
+  height: 48px;
+}
+
+/* Full Width */
+.btn--full-width {
+  width: 100%;
+}
+
+/* Variants */
+
+/* Primary: Apple Deep Obsidian / Near-Black */
+.btn--primary {
+  background-color: var(--text-primary);
+  color: var(--color-white);
+  border-color: var(--text-primary);
+  box-shadow: var(--shadow-xs);
+}
+
+.btn--primary:hover {
+  background-color: #333336;
+  border-color: #333336;
+  color: var(--color-white);
+  box-shadow: var(--shadow-sm);
+}
+
+/* Accent: Sophisticated Emerald */
+.btn--accent,
+.btn--emerald {
+  background-color: var(--color-primary);
+  color: var(--color-white);
+  border-color: var(--color-primary);
+  box-shadow: 0 2px 10px rgba(4, 120, 87, 0.2);
+}
+
+.btn--accent:hover,
+.btn--emerald:hover {
+  background-color: var(--color-primary-dark);
+  border-color: var(--color-primary-dark);
+  color: var(--color-white);
+  box-shadow: 0 4px 14px rgba(4, 120, 87, 0.3);
+}
+
+/* Secondary: Apple Light Grey */
+.btn--secondary {
+  background-color: var(--bg-surface-alt);
+  color: var(--text-primary);
+  border-color: transparent;
+}
+
+.btn--secondary:hover {
+  background-color: #E5E7EB;
+  color: var(--text-primary);
+}
+
+/* Outline: Subtle Hairline */
+.btn--outline {
+  background-color: transparent;
+  color: var(--text-primary);
+  border-color: var(--border-light);
+}
+
+.btn--outline:hover {
+  background-color: var(--bg-surface-alt);
+  border-color: var(--border-medium);
+  color: var(--text-primary);
+}
+
+.btn--outline-white {
+  background-color: transparent;
+  color: var(--color-white);
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+.btn--outline-white:hover {
+  background-color: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.6);
+  color: var(--color-white);
+}
+
+/* WhatsApp: Minimalist Dark Pill with Accent */
+.btn--whatsapp {
+  background-color: #111827;
+  color: #FFFFFF;
+  border-color: #111827;
+}
+
+.btn--whatsapp:hover {
+  background-color: #1F2937;
+  color: #FFFFFF;
+  box-shadow: var(--shadow-sm);
+}
+
+/* Text link with subtle hover slide */
+.btn--text {
+  background-color: transparent;
+  color: var(--color-primary);
+  padding: 0;
+  border: none;
+  font-weight: 600;
+}
+
+.btn--text:hover {
+  color: var(--color-primary-dark);
+  text-decoration: underline;
+}
+
+/* Spinner */
+.btn__spinner {
+  width: 1em;
+  height: 1em;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: btn-spin 0.6s linear infinite;
+}
+
+@keyframes btn-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

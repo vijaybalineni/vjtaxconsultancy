@@ -1,0 +1,101 @@
+/**
+ * VJ Tax Consultancy Private Limited - Responsive Design System
+ * Apple-inspired mobile-first fluid layout overrides and breakpoints.
+ */
+
+/* Mobile Base Adjustments (Default) */
+.hide-desktop {
+  display: block;
+}
+
+.hide-mobile {
+  display: none;
+}
+
+/* Tablet: min-width 640px */
+@media (min-width: 640px) {
+  .sm\:grid-cols-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .sm\:flex-row {
+    flex-direction: row;
+  }
+}
+
+/* Medium / Tablet Landscape: min-width 768px */
+@media (min-width: 768px) {
+  :root {
+    --header-height: 72px;
+  }
+
+  .hide-desktop {
+    display: none;
+  }
+
+  .hide-mobile {
+    display: flex;
+  }
+
+  .md\:grid-cols-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .md\:grid-cols-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .md\:flex-row {
+    flex-direction: row;
+  }
+
+  .md\:text-left {
+    text-align: left;
+  }
+}
+
+/* Desktop: min-width 1024px */
+@media (min-width: 1024px) {
+  .lg\:grid-cols-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .lg\:grid-cols-4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .container {
+    padding-left: var(--space-8);
+    padding-right: var(--space-8);
+  }
+}
+
+/* Large Desktop: min-width 1280px */
+@media (min-width: 1280px) {
+  .container {
+    padding-left: var(--space-10);
+    padding-right: var(--space-10);
+  }
+}
+
+/* Mobile & Touch Viewports */
+@media (max-width: 767px) {
+  .section {
+    padding-top: var(--space-12);
+    padding-bottom: var(--space-12);
+  }
+
+  .section-sm {
+    padding-top: var(--space-8);
+    padding-bottom: var(--space-8);
+  }
+
+  .section-lg {
+    padding-top: var(--space-16);
+    padding-bottom: var(--space-16);
+  }
+
+  .card {
+    padding: var(--space-6);
+  }
+}

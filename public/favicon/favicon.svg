@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none">
+  <defs>
+    <linearGradient id="favEmerald" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#059669" />
+      <stop offset="100%" stop-color="#047857" />
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="#1D1D1F" />
+  <path d="M18 18 L30 44 L36 32 L26 18 Z" fill="#FFFFFF" opacity="0.95" />
+  <path d="M37 18 L31 32 L37 44 L49 18 Z" fill="url(#favEmerald)" />
+  <circle cx="49" cy="44" r="3.5" fill="#10B981" />
+</svg>

@@ -1,0 +1,89 @@
+.contact-hero {
+  background-color: var(--bg-body);
+  border-bottom: 1px solid var(--border-hairline);
+  padding: var(--space-20) 0 var(--space-14) 0;
+  text-align: center;
+}
+
+.contact-hero__inner {
+  max-width: 820px;
+  margin: 0 auto;
+}
+
+.contact-hero__badge {
+  display: inline-flex;
+  margin-bottom: var(--space-4);
+}
+
+.contact-hero__title {
+  font-size: var(--font-size-3xl);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: var(--text-primary);
+  line-height: 1.15;
+  margin-bottom: var(--space-4);
+}
+
+.contact-hero__sub {
+  font-size: var(--font-size-base);
+  color: var(--text-secondary);
+  line-height: var(--leading-relaxed);
+  max-width: 660px;
+  margin: 0 auto var(--space-6) auto;
+}
+
+.contact-hero__actions {
+  display: flex;
+  gap: var(--space-3);
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+/* Quick Helpline Card below OfficeMap */
+.contact-helpline-box {
+  margin-top: var(--space-6);
+  padding: var(--space-6);
+  background-color: var(--bg-surface);
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--border-hairline);
+  box-shadow: var(--shadow-card);
+}
+
+.contact-helpline-box__title {
+  font-size: var(--font-size-base);
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: var(--space-2);
+}
+
+.contact-helpline-box__desc {
+  font-size: var(--font-size-xs);
+  color: var(--text-secondary);
+  line-height: var(--leading-relaxed);
+  margin-bottom: var(--space-4);
+}
+
+.contact-helpline-box__btns {
+  display: flex;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
+
+.contact-form-intro {
+  margin-bottom: var(--space-5);
+}
+
+.contact-form-intro__title {
+  font-size: var(--font-size-2xl);
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: var(--space-2);
+  letter-spacing: -0.02em;
+}
+
+.contact-form-intro__sub {
+  color: var(--text-secondary);
+  font-size: var(--font-size-sm);
+  margin: 0;
+  line-height: var(--leading-relaxed);
+}
