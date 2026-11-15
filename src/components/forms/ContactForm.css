@@ -19,6 +19,7 @@
 
 .contact-form__alert-icon {
   flex-shrink: 0;
+  margin-top: 2px;
 }
 
 .contact-form__alert-text {
@@ -53,7 +54,7 @@
   display: flex;
   flex-direction: column;
   gap: var(--space-3);
-  margin-top: var(--space-2);
+  margin-top: var(--space-4);
 }
 
 @media (min-width: 640px) {

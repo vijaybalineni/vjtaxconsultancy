@@ -2,32 +2,112 @@
   background-color: var(--bg-surface);
   border-radius: var(--radius-2xl);
   border: 1px solid var(--border-hairline);
-  padding: var(--space-8);
   box-shadow: var(--shadow-card);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Stylized Apple Maps Simulator Visual Header */
+.office-card__map-visual {
+  height: 140px;
+  background: linear-gradient(135deg, #F3F4F6 0%, #E5E7EB 50%, #D1D5DB 100%);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.office-card__map-grid {
+  position: absolute;
+  inset: 0;
+  background-image: 
+    linear-gradient(to right, rgba(0, 0, 0, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 0, 0, 0.05) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.office-card__map-pin-pulse {
+  position: absolute;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background-color: rgba(4, 120, 87, 0.2);
+  animation: pulseSubtle 2s infinite ease-in-out;
+}
+
+.office-card__map-pin {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background-color: var(--color-primary);
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 14px rgba(4, 120, 87, 0.4);
+  position: relative;
+  z-index: 2;
+}
+
+.office-card__map-pin-icon {
+  color: #FFFFFF;
+}
+
+.office-card__map-label {
+  position: absolute;
+  bottom: var(--space-3);
+  left: var(--space-4);
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  padding: 0.25rem 0.65rem;
+  border-radius: var(--radius-full);
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+  z-index: 2;
+}
+
+/* Card Body */
+.office-card__body {
+  padding: var(--space-8);
   display: flex;
   flex-direction: column;
   gap: var(--space-6);
 }
 
 .office-card__header {
-  border-bottom: 1px solid var(--border-hairline);
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-3);
   padding-bottom: var(--space-4);
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.office-card__title-group {
+  display: flex;
+  flex-direction: column;
 }
 
 .office-card__title {
-  font-size: var(--font-size-xl);
-  color: var(--text-primary);
-  margin-bottom: var(--space-1);
-  letter-spacing: -0.02em;
+  font-size: var(--font-size-lg);
   font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 2px;
+  letter-spacing: -0.02em;
 }
 
 .office-card__sub {
-  font-size: 0.72rem;
-  color: var(--color-primary);
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
+  font-size: 0.75rem;
+  color: var(--text-muted);
 }
 
 .office-card__details {
@@ -55,37 +135,62 @@
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.office-card__item-content {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
 }
 
 .office-card__label {
-  font-size: 0.72rem;
-  color: var(--text-muted);
+  font-size: 0.7rem;
   font-weight: 600;
+  color: var(--text-muted);
   text-transform: uppercase;
-  letter-spacing: 0.04em;
-  margin-bottom: 2px;
+  letter-spacing: 0.05em;
 }
 
 .office-card__value {
   font-size: var(--font-size-sm);
   color: var(--text-primary);
+  line-height: var(--leading-relaxed);
   font-weight: 500;
-  line-height: 1.5;
 }
 
 .office-card__address {
   font-style: normal;
-  line-height: 1.6;
 }
 
-.office-card__value a {
+.office-card__highlight {
+  color: var(--color-primary);
+  font-weight: 600;
+}
+
+.office-card__landmark-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.72rem;
+  color: var(--color-primary-dark);
+  background-color: var(--color-primary-50);
+  padding: 0.15rem 0.5rem;
+  border-radius: var(--radius-sm);
+  margin-top: 4px;
+  width: fit-content;
+  font-weight: 500;
+}
+
+.office-card__phone-link {
   color: var(--color-primary);
   font-weight: 600;
   transition: color var(--transition-fast);
 }
 
-.office-card__value a:hover {
+.office-card__phone-link:hover {
   color: var(--color-primary-dark);
+  text-decoration: underline;
 }
 
 .office-card__sep {
@@ -93,38 +198,40 @@
   color: var(--border-medium);
 }
 
-.office-card__hint {
+.office-card__subtext {
   font-size: 0.72rem;
   color: var(--text-muted);
-  margin-top: 2px;
 }
 
-.office-card__visual {
+/* PAN India Coverage Strip */
+.office-card__pan-badge {
   background: var(--bg-surface-alt);
   border-radius: var(--radius-lg);
   padding: var(--space-5);
   border: 1px solid var(--border-hairline);
-  text-align: center;
 }
 
-.office-card__badge-pan {
-  display: inline-flex;
+.office-card__pan-header {
+  display: flex;
   align-items: center;
   gap: var(--space-2);
-  background-color: var(--color-primary-50);
-  color: var(--color-primary);
-  border: 1px solid var(--color-primary-100);
-  padding: 0.35rem 0.8rem;
-  border-radius: var(--radius-full);
-  font-size: 0.7rem;
-  font-weight: 600;
-  margin-bottom: var(--space-3);
-  letter-spacing: 0.04em;
+  margin-bottom: var(--space-2);
 }
 
-.office-card__visual-desc {
-  font-size: 0.8rem;
+.office-card__pan-icon {
+  color: var(--color-primary);
+}
+
+.office-card__pan-title {
+  font-size: var(--font-size-xs);
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: 0.02em;
+}
+
+.office-card__pan-desc {
+  font-size: 0.775rem;
   color: var(--text-secondary);
+  line-height: var(--leading-relaxed);
   margin: 0;
-  line-height: 1.6;
 }
