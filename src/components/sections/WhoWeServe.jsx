@@ -1,30 +1,46 @@
 import React from 'react';
-import {
-  UserCheck,
-  Sparkles,
-  Rocket,
-  Store,
-  Factory,
-  Building2,
-} from 'lucide-react';
-import { COMPANY_INFO } from '@/data/company';
 import { SectionHeader } from '@/components/common/SectionHeader';
+import { AssetIcon } from '@/components/common/AssetIcon';
 import { useScrollReveal } from '@/hooks/useScrollReveal';
 import './WhoWeServe.css';
 
-const AUDIENCE_ICONS = {
-  UserCheck,
-  Sparkles,
-  Rocket,
-  Store,
-  Factory,
-  Building2,
-};
+const INDUSTRY_SECTORS = [
+  {
+    id: 'manufacturing-trade',
+    title: 'Manufacturing & International Trade',
+    iconName: 'sector-manufacturing',
+  },
+  {
+    id: 'construction-real-estate',
+    title: 'Construction and Real Estate',
+    iconName: 'sector-construction',
+  },
+  {
+    id: 'it-professional-services',
+    title: 'IT and Professional Services',
+    iconName: 'sector-it',
+  },
+  {
+    id: 'retail-ecommerce-logistics',
+    title: 'Retail, E-commerce and Logistics',
+    iconName: 'sector-retail',
+  },
+  {
+    id: 'healthcare-education',
+    title: 'Healthcare & Education',
+    iconName: 'sector-healthcare',
+  },
+  {
+    id: 'startups-small-business',
+    title: 'Start-ups & Small Business',
+    iconName: 'sector-startups',
+  },
+];
 
 /**
  * WhoWeServe Section Component
- * Apple-inspired audience segmentation displaying tailored solutions
- * for individuals, startups, MSMEs, and established companies.
+ * Horizontal editorial sector matrix displaying Industry Sectors We Work With
+ * paired with centralized sector SVG icons.
  */
 export function WhoWeServe() {
   const [sectionRef, isVisible] = useScrollReveal({ threshold: 0.15 });
@@ -35,26 +51,18 @@ export function WhoWeServe() {
         <SectionHeader
           badge="CLIENT SEGMENTS"
           badgeVariant="primary"
-          title="Tailored Compliance Solutions for Every Growth Stage"
-          subtitle="Whether you are an individual managing salary taxes or an enterprise requiring full regulatory governance, our practice scales to your operational reality."
+          title="Industry Sectors We Work With"
         />
 
         <div className={`who-we-serve__grid reveal ${isVisible ? 'reveal--visible' : ''}`}>
-          {COMPANY_INFO.audienceSegments.map((segment) => {
-            const IconComp = AUDIENCE_ICONS[segment.icon] || UserCheck;
-            return (
-              <div key={segment.id} className="audience-tile">
-                <div className="audience-tile__header">
-                  <div className="audience-tile__icon-wrap" aria-hidden="true">
-                    <IconComp size={18} />
-                  </div>
-                  <span className="badge badge-neutral">{segment.badge}</span>
-                </div>
-                <h3 className="audience-tile__title">{segment.title}</h3>
-                <p className="audience-tile__desc">{segment.description}</p>
+          {INDUSTRY_SECTORS.map((sector) => (
+            <div key={sector.id} className="audience-tile">
+              <div className="audience-tile__icon-wrap" aria-hidden="true">
+                <AssetIcon name={sector.iconName} size={22} />
               </div>
-            );
-          })}
+              <h3 className="audience-tile__title">{sector.title}</h3>
+            </div>
+          ))}
         </div>
       </div>
     </section>

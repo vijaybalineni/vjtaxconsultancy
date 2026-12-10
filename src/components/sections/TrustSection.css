@@ -1,7 +1,9 @@
 .trust-editorial {
-  background-color: var(--bg-surface);
-  border-bottom: 1px solid var(--border-hairline);
-  padding: var(--space-16) 0;
+  background: linear-gradient(135deg, var(--bg-dark) 0%, var(--bg-dark-secondary) 100%);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  padding: var(--space-14, 3.5rem) 0;
+  color: var(--text-inverse);
 }
 
 .trust-editorial__strip {
@@ -33,14 +35,14 @@
 .trust-editorial__number-wrap {
   display: flex;
   align-items: baseline;
-  gap: 2px;
+  gap: 3px;
   margin-bottom: var(--space-2);
 }
 
 .trust-editorial__number {
   font-size: clamp(2.25rem, 4vw, 3.25rem);
   font-weight: 700;
-  color: var(--text-primary);
+  color: #FFFFFF;
   line-height: 1;
   letter-spacing: -0.04em;
   font-feature-settings: 'tnum' on, 'lnum' on;
@@ -49,21 +51,21 @@
 .trust-editorial__suffix {
   font-size: clamp(1.25rem, 2vw, 1.75rem);
   font-weight: 600;
-  color: var(--color-primary);
+  color: var(--color-secondary-light);
   letter-spacing: -0.02em;
 }
 
 .trust-editorial__label {
   font-size: var(--font-size-base);
   font-weight: 600;
-  color: var(--text-primary);
+  color: #FFFFFF;
   margin-bottom: var(--space-2);
   letter-spacing: -0.01em;
 }
 
 .trust-editorial__sub {
   font-size: var(--font-size-xs);
-  color: var(--text-secondary);
+  color: var(--text-inverse-muted);
   line-height: var(--leading-relaxed);
   margin: 0;
   max-width: 260px;
@@ -78,7 +80,34 @@
     display: block;
     width: 1px;
     height: 90px;
-    background-color: var(--border-hairline);
+    background-color: rgba(255, 255, 255, 0.12);
     margin-top: var(--space-2);
+  }
+}
+
+/* Light Variant (used under Dark Heroes on subpages) */
+.trust-editorial--light {
+  background: var(--bg-surface);
+  border-top: none;
+  border-bottom: 1px solid var(--border-hairline);
+  color: var(--text-primary);
+}
+
+.trust-editorial--light .trust-editorial__number,
+.trust-editorial--light .trust-editorial__label {
+  color: var(--text-primary);
+}
+
+.trust-editorial--light .trust-editorial__suffix {
+  color: var(--color-primary);
+}
+
+.trust-editorial--light .trust-editorial__sub {
+  color: var(--text-secondary);
+}
+
+@media (min-width: 1024px) {
+  .trust-editorial--light .trust-editorial__sep {
+    background-color: var(--border-hairline);
   }
 }

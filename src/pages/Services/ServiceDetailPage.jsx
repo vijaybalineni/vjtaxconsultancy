@@ -1,10 +1,9 @@
 import React from 'react';
-import { useParams, Link, Navigate } from 'react-router-dom';
+import { useParams, Link } from 'react-router-dom';
 import {
   Check,
-  FileText,
-  Users,
   ArrowLeft,
+  ArrowRight,
   MessageSquare,
   Phone,
   Layers,
@@ -14,39 +13,33 @@ import { SectionHeader } from '@/components/common/SectionHeader';
 import { FAQSection } from '@/components/sections/FAQSection';
 import { ContactForm } from '@/components/forms/ContactForm';
 import { Button } from '@/components/buttons/Button';
+import { AssetIcon } from '@/components/common/AssetIcon';
 import { NotFoundPage } from '@/pages/NotFound/NotFoundPage';
 import { SERVICES_DATA } from '@/data/services';
 import { COMPANY_INFO } from '@/data/company';
 import { getWhatsAppLink } from '@/utils/helpers';
 import './ServiceDetailPage.css';
 
-// Friendly URL aliases for common queries
-const SLUG_ALIASES = {
-  'income-tax': 'income-tax-returns',
-  'income-tax-filing': 'income-tax-returns',
-  'itr': 'income-tax-returns',
-  'gst': 'gst-returns',
-  'gst-filing': 'gst-returns',
-  'company': 'company-registration',
+const SERVICE_ICON_LOOKUP = {
+  'income-tax-filing-services': 'income-tax',
+  'gst-registration-filing-services': 'gst',
+  'tds-online-services': 'tds',
+  'digital-signature-certificates-services': 'dsc',
+  'business-firm-registration-services': 'company-registration',
+  'msme-online-registration-services': 'msme-fssai',
 };
 
 /**
  * ServiceDetailPage Component
- * Apple-inspired editorial practice area detail view with verified deliverables,
- * target audiences, document checklists, step-by-step workflow, and consultation desk.
+ * Preserves the Apple-inspired editorial detail layout while rendering each retained
+ * service page's exact verbatim sections, metadata, and visual asset.
  */
 export function ServiceDetailPage() {
   const { slug } = useParams();
 
-  // Handle common shorthand aliases
-  if (slug && SLUG_ALIASES[slug]) {
-    return <Navigate to={`/services/${SLUG_ALIASES[slug]}`} replace />;
-  }
-
-  // Find matching service in centralized catalog
+  // Match strictly against the 6 retained services
   const service = SERVICES_DATA.find((s) => s.slug === slug || s.id === slug);
 
-  // Render 404 page if invalid service slug
   if (!service) {
     return <NotFoundPage />;
   }
@@ -54,12 +47,12 @@ export function ServiceDetailPage() {
   const {
     title,
     category,
-    shortDescription,
-    fullDescription,
-    whatItInvolves,
-    whoNeedsIt,
-    keyRequirements,
-    processSteps,
+    heroImage,
+    meta,
+    heroSection,
+    serviceListSection,
+    extraSections,
+    faqHeading,
     faqs,
   } = service;
 
@@ -69,9 +62,10 @@ export function ServiceDetailPage() {
   return (
     <>
       <SEO
-        title={`${title} - Service Details & Requirements`}
-        description={`${shortDescription} - Handled by VJ Tax Consultancy Private Limited.`}
-        canonical={`/services/${slug}`}
+        title={meta.title}
+        exactTitle={true}
+        description={meta.description}
+        canonical={meta.canonicalUrl}
       />
 
       {/* Hero Header */}
@@ -82,137 +76,225 @@ export function ServiceDetailPage() {
             <span>Back to All Practice Areas</span>
           </Link>
 
-          <div className="detail-hero__inner">
-            <div className="detail-hero__badge">
-              <span className="badge badge-primary">{category}</span>
-            </div>
-            <h1 className="detail-hero__title">{title}</h1>
-            <p className="detail-hero__lead">{fullDescription}</p>
-
-            <div className="detail-hero__actions">
-              <Button
-                href={whatsappUrl}
-                variant="whatsapp"
-                size="md"
-                icon={<MessageSquare size={16} />}
-                iconPosition="left"
-              >
-                Inquire via WhatsApp
-              </Button>
-              <Button
-                href={`tel:${COMPANY_INFO.contact.primaryPhone}`}
-                variant="outline"
-                size="md"
-                icon={<Phone size={16} />}
-                iconPosition="left"
-              >
-                Call: {COMPANY_INFO.contact.primaryPhone}
-              </Button>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 2-Column Content: Deliverables & Audience */}
-      <section className="section">
-        <div className="container">
-          <div className="detail-overview__grid">
-            {/* What It Involves */}
-            <div className="detail-card">
-              <div className="detail-card__header">
-                <div className="detail-card__icon-box" aria-hidden="true">
-                  <Layers size={18} />
-                </div>
-                <h2 className="detail-card__title">What This Service Involves</h2>
+          <div className="detail-hero__grid">
+            <div className="detail-hero__inner">
+              <div className="detail-hero__badge">
+                <span className="badge badge-primary">{category}</span>
               </div>
+              <h1 className="detail-hero__title">{heroSection.heading}</h1>
+              <h2 className="detail-hero__subheading">{heroSection.subheading}</h2>
 
-              <ul className="detail-card__list">
-                {whatItInvolves.map((item, idx) => (
-                  <li key={idx} className="detail-card__item">
-                    <Check size={16} className="detail-card__item-check" aria-hidden="true" />
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            {/* Who May Need It */}
-            <div className="detail-card">
-              <div className="detail-card__header">
-                <div className="detail-card__icon-box" aria-hidden="true">
-                  <Users size={18} />
-                </div>
-                <h2 className="detail-card__title">Who May Need This Service</h2>
-              </div>
-
-              <ul className="detail-card__list">
-                {whoNeedsIt.map((item, idx) => (
-                  <li key={idx} className="detail-card__item">
-                    <Check size={16} className="detail-card__item-check" aria-hidden="true" />
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Document Checklist & Key Requirements */}
-      <section className="section section-alt">
-        <div className="container">
-          <SectionHeader
-            badge="DOCUMENT CHECKLIST"
-            badgeVariant="primary"
-            title="Key Requirements & Verification Checklist"
-            subtitle="Standard documentation typically required to complete this statutory filing or application."
-          />
-
-          <div className="detail-reqs-card">
-            <ul className="detail-reqs__list">
-              {keyRequirements.map((req, idx) => (
-                <li key={idx} className="detail-reqs__item">
-                  <FileText size={18} className="detail-reqs__icon" aria-hidden="true" />
-                  <div>
-                    <strong>Requirement {idx + 1}: </strong>
-                    <span>{req}</span>
-                  </div>
-                </li>
+              {heroSection.paragraphs.map((para, idx) => (
+                <p key={idx} className="detail-hero__lead">
+                  {para}
+                </p>
               ))}
-            </ul>
+
+              <div className="detail-hero__actions">
+                <Button
+                  href={whatsappUrl}
+                  variant="accent"
+                  size="md"
+                  icon={<MessageSquare size={16} />}
+                  iconPosition="left"
+                >
+                  Inquire via WhatsApp
+                </Button>
+                <Button
+                  href={`tel:${COMPANY_INFO.contact.primaryPhone}`}
+                  variant="outline-white"
+                  size="md"
+                  icon={<Phone size={16} />}
+                  iconPosition="left"
+                >
+                  Call: {COMPANY_INFO.contact.primaryPhone}
+                </Button>
+              </div>
+            </div>
+
+            {heroImage && (
+              <div className="detail-hero__media">
+                <img
+                  src={heroImage}
+                  alt={heroSection.heading}
+                  className="detail-hero__img"
+                  loading="eager"
+                />
+              </div>
+            )}
           </div>
         </div>
       </section>
 
-      {/* How the Process Works */}
+      {/* Main Numbered Service Items Section */}
       <section className="section">
         <div className="container">
           <SectionHeader
-            badge="STEP-BY-STEP WORKFLOW"
+            badge="SERVICE OVERVIEW"
             badgeVariant="primary"
-            title={`How We Handle Your ${title}`}
-            subtitle="A clear, organized four-step procedure managed by our dedicated advisory team."
+            title={serviceListSection.heading}
           />
 
-          <div className="detail-steps-grid">
-            {processSteps.map((step) => (
-              <div key={step.step} className="detail-step-card">
-                <div className="detail-step-card__num">{step.step}</div>
-                <h3 className="detail-step-card__title">{step.title}</h3>
-                <p className="detail-step-card__desc">{step.detail}</p>
+          <div className="detail-section__intro">
+            {serviceListSection.introParagraphs.map((para, idx) => (
+              <p key={idx} className="detail-section__intro-text">
+                {para}
+              </p>
+            ))}
+          </div>
+
+          <div className="detail-overview__grid">
+            {serviceListSection.items.map((item, idx) => (
+              <div key={idx} className="detail-card">
+                <div className="detail-card__header">
+                  <div className="detail-card__icon-box" aria-hidden="true">
+                    <AssetIcon name={SERVICE_ICON_LOOKUP[slug] || 'shield-trust'} size={20} />
+                  </div>
+                  <h3 className="detail-card__title">{item.heading}</h3>
+                </div>
+
+                {item.paragraphs &&
+                  item.paragraphs.map((p, pIdx) => (
+                    <p key={pIdx} className="detail-card__paragraph">
+                      {p}
+                    </p>
+                  ))}
+
+                {item.bullets && item.bullets.length > 0 && (
+                  <ul className="detail-card__list">
+                    {item.bullets.map((b, bIdx) => (
+                      <li key={bIdx} className="detail-card__item">
+                        <Check size={16} className="detail-card__item-check" aria-hidden="true" />
+                        <span>{b}</span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+
+                {item.closingParagraphs &&
+                  item.closingParagraphs.map((cp, cpIdx) => (
+                    <p key={cpIdx} className="detail-card__closing">
+                      {cp}
+                    </p>
+                  ))}
               </div>
             ))}
           </div>
         </div>
       </section>
 
+      {/* Ordered Service-Specific Sections (Why Choose, Regional Coverage, Closing CTA) */}
+      {extraSections.map((sec, sIdx) => {
+        const isAlt = sIdx % 2 === 0;
+
+        if (sec.type === 'reasons') {
+          return (
+            <section key={sIdx} className="section section-alt">
+              <div className="container">
+                <SectionHeader
+                  badge="WHY CHOOSE US"
+                  badgeVariant="primary"
+                  title={sec.heading}
+                />
+
+                <div className="detail-reqs-card detail-reqs-card--accent">
+                  {sec.introParagraphs &&
+                    sec.introParagraphs.map((p, pIdx) => (
+                      <p key={pIdx} className="detail-card__paragraph">
+                        {p}
+                      </p>
+                    ))}
+
+                  <ul className="detail-reqs__list">
+                    {sec.items.map((reason, rIdx) => (
+                      <li key={rIdx} className="detail-reqs__item">
+                        <span className="detail-reqs__icon-wrap" aria-hidden="true">
+                          <Check size={15} className="detail-reqs__icon" />
+                        </span>
+                        <div>
+                          <strong>{reason.label} </strong>
+                          <span>{reason.text}</span>
+                        </div>
+                      </li>
+                    ))}
+                  </ul>
+
+                  {sec.closingParagraphs &&
+                    sec.closingParagraphs.map((cp, cpIdx) => (
+                      <p key={cpIdx} className="detail-card__closing">
+                        {cp}
+                      </p>
+                    ))}
+                </div>
+              </div>
+            </section>
+          );
+        }
+
+        if (sec.type === 'narrative') {
+          return (
+            <section key={sIdx} className="section section-warm">
+              <div className="container">
+                <SectionHeader
+                  badge="PAN INDIA SUPPORT"
+                  badgeVariant="primary"
+                  title={sec.heading}
+                />
+
+                <div className="detail-reqs-card detail-narrative-card">
+                  {sec.paragraphs.map((p, pIdx) => (
+                    <p key={pIdx} className="detail-card__paragraph">
+                      {p}
+                    </p>
+                  ))}
+                </div>
+              </div>
+            </section>
+          );
+        }
+
+        if (sec.type === 'cta') {
+          return (
+            <section key={sIdx} className={`section ${isAlt ? 'section-alt' : ''}`.trim()}>
+              <div className="container">
+                <div className="detail-cta-capsule">
+                  <SectionHeader
+                    badge="GET STARTED"
+                    badgeVariant="dark"
+                    title={sec.heading}
+                  />
+
+                  <div className="detail-cta-card">
+                    {sec.paragraphs.map((p, pIdx) => (
+                      <p key={pIdx} className="detail-cta-card__paragraph">
+                        {p}
+                      </p>
+                    ))}
+
+                    <div className="detail-cta-card__actions">
+                      <Button
+                        to={sec.ctaTo}
+                        variant="accent"
+                        size="lg"
+                        icon={<ArrowRight size={16} />}
+                        iconPosition="right"
+                      >
+                        {sec.ctaLabel}
+                      </Button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section>
+          );
+        }
+
+        return null;
+      })}
+
       {/* Service-Specific FAQs */}
       {faqs && faqs.length > 0 && (
-        <FAQSection
-          faqs={faqs}
-          title={`Frequently Asked Questions on ${title}`}
-          subtitle="Specific questions and statutory details regarding this service."
-        />
+        <FAQSection key={slug} faqs={faqs} title={faqHeading} subtitle="" />
       )}
 
       {/* Embedded Contextual Consultation Request */}

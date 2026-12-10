@@ -4,15 +4,15 @@
 }
 
 .cta-capsule {
-  background-color: var(--bg-dark);
+  background: linear-gradient(155deg, var(--bg-dark) 0%, var(--bg-dark-secondary) 100%);
   border-radius: var(--radius-2xl);
   padding: var(--space-16) var(--space-8);
   color: var(--text-inverse);
   text-align: center;
   position: relative;
   overflow: hidden;
-  box-shadow: 0 20px 48px -12px rgba(17, 24, 39, 0.25);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: var(--shadow-floating);
+  border: 1px solid rgba(52, 211, 153, 0.18);
 }
 
 /* Subtle Apple Ambient Aura */

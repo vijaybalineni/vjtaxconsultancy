@@ -1,8 +1,9 @@
 .site-footer {
-  background-color: var(--bg-dark);
+  background: linear-gradient(180deg, var(--bg-dark) 0%, #050E0B 100%);
   color: var(--text-inverse-muted);
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-top: 2px solid var(--color-primary);
   padding-top: var(--space-16);
+  position: relative;
 }
 
 .site-footer__grid {

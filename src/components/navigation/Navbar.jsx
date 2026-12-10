@@ -2,7 +2,17 @@ import React, { useState, useRef, useEffect } from 'react';
 import { NavLink, Link, useLocation } from 'react-router-dom';
 import { ChevronDown, ArrowRight } from 'lucide-react';
 import { NAV_LINKS, SERVICE_NAV_CATEGORIES } from '@/data/navigation';
+import { AssetIcon } from '@/components/common/AssetIcon';
 import './Navbar.css';
+
+const NAV_SERVICE_ICON_MAP = {
+  'income-tax-filing-services': 'income-tax',
+  'gst-registration-filing-services': 'gst',
+  'tds-online-services': 'tds',
+  'digital-signature-certificates-services': 'dsc',
+  'business-firm-registration-services': 'company-registration',
+  'msme-online-registration-services': 'msme-fssai',
+};
 
 /**
  * Desktop Navigation Bar Component
@@ -76,7 +86,13 @@ export function Navbar({ className = '' }) {
                               role="menuitem"
                               onClick={() => setDropdownOpen(false)}
                             >
-                              {srv.label}
+                              <span className="navbar__dropdown-icon">
+                                <AssetIcon
+                                  name={NAV_SERVICE_ICON_MAP[srv.slug] || 'shield-trust'}
+                                  size={16}
+                                />
+                              </span>
+                              <span>{srv.label}</span>
                             </Link>
                           </li>
                         ))}
@@ -90,7 +106,7 @@ export function Navbar({ className = '' }) {
                       className="navbar__dropdown-footer-link"
                       onClick={() => setDropdownOpen(false)}
                     >
-                      <span>Explore All 15 Practice Areas</span>
+                      <span>Explore All Practice Areas</span>
                       <ArrowRight size={14} aria-hidden="true" />
                     </Link>
                   </div>

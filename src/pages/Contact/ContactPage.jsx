@@ -17,6 +17,7 @@ import { OfficeMap } from '@/components/common/OfficeMap';
 import { FAQSection } from '@/components/sections/FAQSection';
 import { COMPANY_INFO } from '@/data/company';
 import { Button } from '@/components/buttons/Button';
+import { AssetIcon } from '@/components/common/AssetIcon';
 import { getWhatsAppLink } from '@/utils/helpers';
 import { useScrollReveal } from '@/hooks/useScrollReveal';
 import './ContactPage.css';
@@ -112,7 +113,7 @@ export function ContactPage() {
             <div className="contact-channel-card">
               <div className="contact-channel-card__header">
                 <div className="contact-channel-card__icon-box" aria-hidden="true">
-                  <Phone size={22} />
+                  <AssetIcon name="phone" size={22} />
                 </div>
                 <span className="badge badge-neutral">Direct Helpline</span>
               </div>
@@ -154,7 +155,7 @@ export function ContactPage() {
             <div className="contact-channel-card contact-channel-card--featured">
               <div className="contact-channel-card__header">
                 <div className="contact-channel-card__icon-box" aria-hidden="true">
-                  <MessageSquare size={22} />
+                  <AssetIcon name="whatsapp" size={22} />
                 </div>
                 <span className="badge badge-accent">Fastest Response</span>
               </div>
@@ -186,7 +187,7 @@ export function ContactPage() {
             <div className="contact-channel-card">
               <div className="contact-channel-card__header">
                 <div className="contact-channel-card__icon-box" aria-hidden="true">
-                  <MapPin size={22} />
+                  <AssetIcon name="location" size={22} />
                 </div>
                 <span className="badge badge-neutral">Tirupati HQ</span>
               </div>

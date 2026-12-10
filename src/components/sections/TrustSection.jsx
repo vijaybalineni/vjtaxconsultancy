@@ -27,11 +27,15 @@ function EditorialStat({ target, suffix = '', label, sublabel, isVisible, isNume
  * Trust & Credibility Section
  * Apple-inspired editorial metrics layout with fluid number animations and quiet sophistication.
  */
-export function TrustSection() {
+export function TrustSection({ variant = 'dark' }) {
   const [sectionRef, isVisible] = useScrollReveal({ threshold: 0.2 });
 
   return (
-    <section className="trust-editorial" aria-label="Trust & Track Record" ref={sectionRef}>
+    <section
+      className={`trust-editorial ${variant === 'light' ? 'trust-editorial--light' : ''}`.trim()}
+      aria-label="Trust & Track Record"
+      ref={sectionRef}
+    >
       <div className="container">
         <div className={`trust-editorial__strip reveal ${isVisible ? 'reveal--visible' : ''}`}>
           <EditorialStat

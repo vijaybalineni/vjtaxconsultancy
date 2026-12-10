@@ -1,5 +1,5 @@
 import React, { lazy, Suspense } from 'react';
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { HelmetProvider } from 'react-helmet-async';
 import { ErrorBoundary } from '@/components/common/ErrorBoundary';
 import { MainLayout } from '@/components/layout/MainLayout';
@@ -51,7 +51,8 @@ export function App() {
             <Routes>
               <Route path="/" element={<MainLayout />}>
                 <Route index element={<HomePage />} />
-                <Route path="about" element={<AboutPage />} />
+                <Route path="about-us" element={<AboutPage />} />
+                <Route path="about" element={<Navigate to="/about-us" replace />} />
                 <Route path="services" element={<ServicesPage />} />
                 <Route path="services/:slug" element={<ServiceDetailPage />} />
                 <Route path="contact" element={<ContactPage />} />

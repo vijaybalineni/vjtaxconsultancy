@@ -96,6 +96,45 @@
   }
 
   .card {
-    padding: var(--space-6);
+    padding: var(--space-5);
+  }
+
+  .segmented-control {
+    flex-wrap: wrap;
+    justify-content: center;
+    border-radius: var(--radius-lg);
+    padding: 6px;
+  }
+
+  .cta-capsule,
+  .detail-cta-capsule,
+  .why-bento__spotlight,
+  .about-story__card,
+  .about-summary-card,
+  .privacy-card,
+  .contact-form,
+  .detail-card,
+  .detail-reqs-card,
+  .office-card__body {
+    padding: var(--space-6) var(--space-5) !important;
+  }
+}
+
+/* Small Mobile Phones (320px - 480px) */
+@media (max-width: 480px) {
+  .faq-question-btn {
+    padding: var(--space-4);
+    gap: var(--space-3);
+  }
+
+  .faq-answer-text {
+    padding: 0 var(--space-4) var(--space-4) var(--space-4);
+  }
+
+  .contact-channel-card,
+  .service-item,
+  .process-step,
+  .about-value-card {
+    padding: var(--space-5);
   }
 }

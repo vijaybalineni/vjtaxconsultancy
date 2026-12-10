@@ -5,7 +5,7 @@ import { NAV_LINKS, SERVICE_NAV_CATEGORIES } from '@/data/navigation';
 import { COMPANY_INFO } from '@/data/company';
 import { Button } from '@/components/buttons/Button';
 import { getWhatsAppLink } from '@/utils/helpers';
-import logoImg from '@/assets/logos/vj-logo.png';
+import { BRAND_LOGOS } from '@/data/assets';
 import './MobileMenu.css';
 
 /**
@@ -37,7 +37,7 @@ export function MobileMenu({ isOpen, onClose }) {
         <div className="mobile-menu__header">
           <div className="mobile-menu__brand-info">
             <img
-              src={logoImg}
+              src={BRAND_LOGOS.main}
               alt="VJ Tax Consultancy Logo"
               className="mobile-menu__logo"
               width="36"
@@ -103,7 +103,7 @@ export function MobileMenu({ isOpen, onClose }) {
                     className="mobile-menu__all-services-link"
                     onClick={onClose}
                   >
-                    View All 15 Practice Areas &rarr;
+                    View All Practice Areas &rarr;
                   </Link>
 
                   {SERVICE_NAV_CATEGORIES.map((catGroup) => (

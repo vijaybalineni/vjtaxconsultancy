@@ -27,8 +27,9 @@ export function FAQSection({ faqs = COMPANY_INFO.faqs, title, subtitle }) {
           badgeVariant="primary"
           title={title || 'Common Inquiries on Taxation & Registration'}
           subtitle={
-            subtitle ||
-            'Clear, authoritative answers regarding filing thresholds, corporate registrations, licenses, and our PAN India consultation process.'
+            subtitle !== undefined
+              ? subtitle
+              : 'Clear, authoritative answers regarding filing thresholds, corporate registrations, licenses, and our PAN India consultation process.'
           }
         />
 

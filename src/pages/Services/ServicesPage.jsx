@@ -32,8 +32,8 @@ export function ServicesPage() {
   return (
     <>
       <SEO
-        title="Our Services - Taxation, Business Registration, Licenses & Advisory"
-        description="Explore the complete 15 practice areas of VJ Tax Consultancy Private Limited: Income Tax, GST, Pvt Ltd & LLP Registration, MSME, FSSAI, Loans, and Real Estate."
+        title="Our Services - Taxation, Business Registration & Compliance"
+        description="Explore our 6 specialized services: Income Tax Filing, GST Registration & Filing, TDS Online Services, Digital Signature Certificates (DSC), Business & Firm Registration, and MSME & FSSAI Registration."
         canonical="/services"
       />
 
@@ -45,18 +45,18 @@ export function ServicesPage() {
               <span className="badge badge-primary">PRACTICE AREAS</span>
             </div>
             <h1 className="services-hero__title">
-              Complete Compliance, Registration & Advisory Portfolio
+              Complete Compliance, Registration &amp; Advisory Portfolio
             </h1>
             <p className="services-hero__sub">
-              Explore our 15 specialized services spanning Personal & Corporate Taxation, Business Entity
-              Incorporation, Government Licensing, and Financial Consultancy.
+              Explore our {SERVICES_DATA.length} specialized services spanning Taxation Services,
+              Digital Signature Certificates, Business Registration, and MSME &amp; FSSAI Registration.
             </p>
 
             {/* Apple Search Input */}
             <div className="services-search-wrap">
               <input
                 type="text"
-                placeholder="Search practice areas (e.g. GST, ITR, MSME, Pvt Ltd)..."
+                placeholder="Search practice areas (e.g. GST, Income Tax, TDS, DSC, MSME)..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 className="services-search-input"
@@ -124,7 +124,7 @@ export function ServicesPage() {
                 }}
                 className="btn btn--primary btn--sm"
               >
-                View All 15 Services
+                View All {SERVICES_DATA.length} Services
               </button>
             </div>
           ) : (

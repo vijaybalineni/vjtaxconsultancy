@@ -5,7 +5,70 @@ import { ServiceCard } from '@/components/cards/ServiceCard';
 import { SectionHeader } from '@/components/common/SectionHeader';
 import { Button } from '@/components/buttons/Button';
 import { useScrollReveal } from '@/hooks/useScrollReveal';
+import gstImg from '@/assets/images/VJ Tax Consultancy GST Services 1.jpg';
+import incomeTaxImg from '@/assets/images/VJ Tax Consultancy Income Tax Services.jpg';
+import companyRegImg from '@/assets/images/VJ Tax Consultancy Company Registration Services 1.jpg';
+import dscImg from '@/assets/images/VJ Tax Consultancy Digital Signature Certificate Services 1.jpg';
+import tdsImg from '@/assets/images/VJ Tax Consultancy Services TDS Services 1.avif';
+import msmeImg from '@/assets/images/VJ Tax Consultancy MSME Services.png';
 import './ServicesOverview.css';
+
+const HOMEPAGE_CORE_SERVICES = [
+  {
+    id: 'gst-registration-filing-services',
+    slug: 'gst-registration-filing-services',
+    numberLabel: '1.',
+    title: 'GST',
+    icon: 'FileSpreadsheet',
+    image: gstImg,
+    minimalCard: true,
+  },
+  {
+    id: 'income-tax-filing-services',
+    slug: 'income-tax-filing-services',
+    numberLabel: '2.',
+    title: 'Income Tax',
+    icon: 'ReceiptText',
+    image: incomeTaxImg,
+    minimalCard: true,
+  },
+  {
+    id: 'business-firm-registration-services',
+    slug: 'business-firm-registration-services',
+    numberLabel: '3.',
+    title: 'Company Registration',
+    icon: 'Building',
+    image: companyRegImg,
+    minimalCard: true,
+  },
+  {
+    id: 'digital-signature-certificates-services',
+    slug: 'digital-signature-certificates-services',
+    numberLabel: '4.',
+    title: 'Digital Signature Certification (DSC)',
+    icon: 'KeyRound',
+    image: dscImg,
+    minimalCard: true,
+  },
+  {
+    id: 'tds-online-services',
+    slug: 'tds-online-services',
+    numberLabel: '5.',
+    title: 'TDS',
+    icon: 'Calculator',
+    image: tdsImg,
+    minimalCard: true,
+  },
+  {
+    id: 'msme-online-registration-services',
+    slug: 'msme-online-registration-services',
+    numberLabel: '6.',
+    title: 'MSME Certification (Labour Food)',
+    icon: 'Award',
+    image: msmeImg,
+    minimalCard: true,
+  },
+];
 
 /**
  * Services Overview Section Component
@@ -18,7 +81,7 @@ export function ServicesOverview({ limit = 6, showFilter = true, showViewAllBtn 
 
   const filteredServices =
     activeCategory === 'All'
-      ? SERVICES_DATA
+      ? HOMEPAGE_CORE_SERVICES
       : SERVICES_DATA.filter((s) => s.category === activeCategory);
 
   const displayedServices = limit ? filteredServices.slice(0, limit) : filteredServices;
@@ -29,8 +92,8 @@ export function ServicesOverview({ limit = 6, showFilter = true, showViewAllBtn 
         <SectionHeader
           badge="OUR PRACTICE AREAS"
           badgeVariant="primary"
-          title="Engineered for Complete Corporate & Tax Compliance"
-          subtitle="From individual Income Tax filings to enterprise incorporation, regulatory licensing, and financial advisory, explore our structured service lines."
+          title="Comprehensive Tax Consultancy Services"
+          subtitle="We deliver a wide spectrum of business and tax related services. Our India tax consultancy services are designed to enable our clients to efficiently deal with financial and regulatory matters."
         />
 
         {/* Apple Segmented Pill Filter Bar */}
@@ -72,7 +135,7 @@ export function ServicesOverview({ limit = 6, showFilter = true, showViewAllBtn 
               icon={<ArrowRight size={16} />}
               iconPosition="right"
             >
-              Explore All 15 Services & Deliverables
+              Explore All Services &amp; Deliverables
             </Button>
           </div>
         )}

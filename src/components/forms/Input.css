@@ -22,13 +22,13 @@
 .form-select,
 .form-textarea {
   width: 100%;
-  padding: 0.75rem 1rem;
+  padding: 0.78rem 1rem;
   font-size: var(--font-size-sm);
-  background-color: var(--bg-surface);
+  background-color: #F8FAFC;
   border: 1px solid var(--border-light);
   border-radius: var(--radius-md);
   color: var(--text-primary);
-  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast), background-color var(--transition-fast);
 }
 
 .form-input::placeholder,
@@ -40,8 +40,9 @@
 .form-select:focus,
 .form-textarea:focus {
   outline: none;
+  background-color: var(--bg-surface);
   border-color: var(--color-primary);
-  box-shadow: 0 0 0 3px rgba(4, 120, 87, 0.12);
+  box-shadow: 0 0 0 3px rgba(4, 108, 78, 0.14);
 }
 
 .form-input--error,

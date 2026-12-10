@@ -12,21 +12,57 @@
 }
 
 .service-item:hover {
-  transform: translateY(-4px);
+  transform: translateY(-5px);
   box-shadow: var(--shadow-card-hover);
-  border-color: rgba(4, 120, 87, 0.25);
+  border-color: var(--border-accent);
 }
 
 .service-item--popular {
-  border-color: rgba(4, 120, 87, 0.2);
-  background: linear-gradient(180deg, #FFFFFF 0%, #FAFCFB 100%);
+  border-color: rgba(4, 108, 78, 0.2);
+  background: linear-gradient(180deg, #FFFFFF 0%, #F7FAF8 100%);
+}
+
+.service-item__media {
+  position: relative;
+  margin-bottom: var(--space-5);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--border-hairline);
+}
+
+.service-item__img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  display: block;
+  transition: transform 450ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.service-item:hover .service-item__img {
+  transform: scale(1.04);
+}
+
+.service-item__num-pill {
+  position: absolute;
+  top: var(--space-3);
+  left: var(--space-3);
+  background: rgba(9, 24, 19, 0.85);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: #FFFFFF;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 0.25rem 0.65rem;
+  border-radius: var(--radius-full);
+  letter-spacing: 0.04em;
+  border: 1px solid rgba(255, 255, 255, 0.15);
 }
 
 .service-item__top {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: var(--space-5);
+  margin-bottom: var(--space-4);
 }
 
 .service-item__icon-wrap {
@@ -34,16 +70,17 @@
   height: 44px;
   border-radius: var(--radius-md);
   background-color: var(--color-primary-50);
-  color: var(--color-primary);
+  border: 1px solid var(--color-primary-100);
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: background-color var(--transition-fast), color var(--transition-fast);
+  transition: background-color var(--transition-fast), border-color var(--transition-fast), transform var(--transition-fast);
 }
 
 .service-item:hover .service-item__icon-wrap {
-  background-color: var(--color-primary);
-  color: #FFFFFF;
+  background-color: var(--color-primary-100);
+  border-color: var(--color-primary-200);
+  transform: scale(1.05);
 }
 
 .service-item__content {

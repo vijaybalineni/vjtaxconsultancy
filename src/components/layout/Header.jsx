@@ -5,7 +5,7 @@ import { COMPANY_INFO } from '@/data/company';
 import { Navbar } from '@/components/navigation/Navbar';
 import { Button } from '@/components/buttons/Button';
 import { getWhatsAppLink } from '@/utils/helpers';
-import logoImg from '@/assets/logos/vj-logo.png';
+import { BRAND_LOGOS } from '@/data/assets';
 import './Header.css';
 
 /**
@@ -78,7 +78,7 @@ export function Header({ onMobileMenuToggle }) {
         <div className="container site-header__main-inner">
           <Link to="/" className="site-header__brand" aria-label="VJ Tax Consultancy Home">
             <img
-              src={logoImg}
+              src={BRAND_LOGOS.main}
               alt="VJ Tax Consultancy Logo"
               className="site-header__logo"
               width="42"

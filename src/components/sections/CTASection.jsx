@@ -14,6 +14,9 @@ import './CTASection.css';
 export function CTASection({
   title = "Ready to simplify your business compliance?",
   description = "Connect with our senior consultants in Tirupati or access complete digital advisory across India.",
+  extraDescriptions = [],
+  primaryBtnText = "Schedule Consultation",
+  primaryBtnTo = "/contact",
 }) {
   const [sectionRef, isVisible] = useScrollReveal({ threshold: 0.2 });
 
@@ -32,16 +35,19 @@ export function CTASection({
             
             <h2 className="cta-capsule__title">{title}</h2>
             <p className="cta-capsule__desc">{description}</p>
+            {extraDescriptions.map((text, idx) => (
+              <p key={idx} className="cta-capsule__desc">{text}</p>
+            ))}
 
             <div className="cta-capsule__actions">
               <Button
-                to="/contact"
+                to={primaryBtnTo}
                 variant="accent"
                 size="lg"
                 icon={<ArrowRight size={16} />}
                 iconPosition="right"
               >
-                Schedule Consultation
+                {primaryBtnText}
               </Button>
 
               <Button

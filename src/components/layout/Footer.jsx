@@ -5,7 +5,7 @@ import { COMPANY_INFO } from '@/data/company';
 import { FOOTER_SECTIONS } from '@/data/navigation';
 import { Button } from '@/components/buttons/Button';
 import { getWhatsAppLink } from '@/utils/helpers';
-import logoImg from '@/assets/logos/vj-logo.png';
+import { BRAND_LOGOS } from '@/data/assets';
 import './Footer.css';
 
 /**
@@ -28,7 +28,7 @@ export function Footer() {
             <Link to="/" aria-label="VJ Tax Consultancy Home" className="site-footer__brand-link">
               <div className="site-footer__brand-wrap">
                 <img
-                  src={logoImg}
+                  src={BRAND_LOGOS.footer}
                   alt="VJ Tax Consultancy Logo"
                   className="site-footer__logo"
                   width="44"
@@ -75,21 +75,14 @@ export function Footer() {
           <div>
             <h4 className="site-footer__heading">Featured Services</h4>
             <ul className="site-footer__list">
-              {FOOTER_SECTIONS.taxationServices.slice(0, 3).map((item) => (
+              {FOOTER_SECTIONS.taxationServices.map((item) => (
                 <li key={item.path}>
                   <Link to={item.path} className="site-footer__link">
                     {item.label}
                   </Link>
                 </li>
               ))}
-              {FOOTER_SECTIONS.businessServices.slice(0, 3).map((item) => (
-                <li key={item.path}>
-                  <Link to={item.path} className="site-footer__link">
-                    {item.label}
-                  </Link>
-                </li>
-              ))}
-              {FOOTER_SECTIONS.financialServices.slice(0, 2).map((item) => (
+              {FOOTER_SECTIONS.businessServices.map((item) => (
                 <li key={item.path}>
                   <Link to={item.path} className="site-footer__link">
                     {item.label}

@@ -1,6 +1,6 @@
 import React from 'react';
-import { ShieldCheck } from 'lucide-react';
 import { SEO } from '@/components/common/SEO';
+import { AssetIcon } from '@/components/common/AssetIcon';
 import { COMPANY_INFO } from '@/data/company';
 import { useScrollReveal } from '@/hooks/useScrollReveal';
 import './PrivacyPolicyPage.css';
@@ -42,7 +42,7 @@ export function PrivacyPolicyPage() {
         <div className="container container-narrow">
           <article className="privacy-card">
             <div className="privacy-card__header">
-              <ShieldCheck size={28} className="privacy-card__icon" aria-hidden="true" />
+              <AssetIcon name="shield-trust" size={28} className="privacy-card__icon" />
               <div>
                 <h2 className="privacy-card__title">Client Data Confidentiality Guarantee</h2>
                 <div className="privacy-card__sub">

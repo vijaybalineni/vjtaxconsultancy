@@ -9,18 +9,23 @@ import { COMPANY_INFO } from '@/data/company';
  */
 export function SEO({
   title,
+  exactTitle = false,
   description = SITE_METADATA.defaultDescription,
   canonical,
   ogType = 'website',
   ogImage = `${SITE_METADATA.siteUrl}/images/vj-logo.png`,
   keywords,
 }) {
-  const fullTitle = title
+  const fullTitle = exactTitle && title
+    ? title
+    : title
     ? `${title} | VJ Tax Consultancy Pvt Ltd`
     : SITE_METADATA.defaultTitle;
 
   const currentUrl = canonical
-    ? `${SITE_METADATA.siteUrl}${canonical}`
+    ? canonical.startsWith('http')
+      ? canonical
+      : `${SITE_METADATA.siteUrl}${canonical}`
     : SITE_METADATA.siteUrl;
 
   const defaultKeywords =

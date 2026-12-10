@@ -18,16 +18,17 @@ export function HomePage() {
   return (
     <>
       <SEO
-        title="Business Compliance Made Simple | Tax & Corporate Advisory"
-        description="VJ Tax Consultancy Private Limited - Your Compliance Partner for a Brighter Tomorrow. Income Tax, GST, Company Registration, MSME, Loans, and Real Estate Consultancy across India."
-        canonical="/"
+        title="Tax Consultancy Services in India | VJ Tax Consulting"
+        exactTitle={true}
+        description="Get expert tax consultancy services in India. VJ Tax Consulting offers tax planning, GST, income tax, TDS and corporate tax solutions for businesses."
+        canonical="https://www.vjtaxconsultancypvtltd.in/"
       />
 
       <Hero />
       <TrustSection />
       <AboutPreview />
       <ServicesOverview limit={6} showFilter={true} showViewAllBtn={true} />
-      <WhyChooseUs />
+      <WhyChooseUs isHomepage={true} />
       <WhoWeServe />
       <HowItWorks />
       <FAQSection />

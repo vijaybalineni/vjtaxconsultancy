@@ -2,125 +2,71 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <!-- Core Pages -->
   <url>
-    <loc>http://vjtaxconsultancypvtltd.in/</loc>
-    <lastmod>2026-11-15</lastmod>
+    <loc>https://www.vjtaxconsultancypvtltd.in/</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>http://vjtaxconsultancypvtltd.in/about</loc>
-    <lastmod>2026-11-15</lastmod>
+    <loc>https://www.vjtaxconsultancypvtltd.in/about-us</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>http://vjtaxconsultancypvtltd.in/services</loc>
-    <lastmod>2026-11-15</lastmod>
+    <loc>https://www.vjtaxconsultancypvtltd.in/services</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>http://vjtaxconsultancypvtltd.in/contact</loc>
-    <lastmod>2026-11-15</lastmod>
+    <loc>https://www.vjtaxconsultancypvtltd.in/contact</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>http://vjtaxconsultancypvtltd.in/privacy-policy</loc>
-    <lastmod>2026-11-15</lastmod>
+    <loc>https://www.vjtaxconsultancypvtltd.in/privacy-policy</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.4</priority>
   </url>
 
-  <!-- 15 Practice Area Pages -->
+  <!-- Retained Service Pages -->
   <url>
-    <loc>http://vjtaxconsultancypvtltd.in/services/income-tax-returns</loc>
-    <lastmod>2026-11-15</lastmod>
+    <loc>https://www.vjtaxconsultancypvtltd.in/services/income-tax-filing-services</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>http://vjtaxconsultancypvtltd.in/services/gst-returns</loc>
-    <lastmod>2026-11-15</lastmod>
+    <loc>https://www.vjtaxconsultancypvtltd.in/services/gst-registration-filing-services</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>http://vjtaxconsultancypvtltd.in/services/tds-filing</loc>
-    <lastmod>2026-11-15</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>http://vjtaxconsultancypvtltd.in/services/form-26qb-filing</loc>
-    <lastmod>2026-11-15</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>http://vjtaxconsultancypvtltd.in/services/audit-assurance</loc>
-    <lastmod>2026-11-15</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>http://vjtaxconsultancypvtltd.in/services/company-registration</loc>
-    <lastmod>2026-11-15</lastmod>
+    <loc>https://www.vjtaxconsultancypvtltd.in/services/tds-online-services</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>http://vjtaxconsultancypvtltd.in/services/llp-partnership-registration</loc>
-    <lastmod>2026-11-15</lastmod>
+    <loc>https://www.vjtaxconsultancypvtltd.in/services/digital-signature-certificates-services</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>http://vjtaxconsultancypvtltd.in/services/business-compliance</loc>
-    <lastmod>2026-11-15</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>http://vjtaxconsultancypvtltd.in/services/digital-signature-certificate</loc>
-    <lastmod>2026-11-15</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>http://vjtaxconsultancypvtltd.in/services/msme-udyam-registration</loc>
-    <lastmod>2026-11-15</lastmod>
+    <loc>https://www.vjtaxconsultancypvtltd.in/services/business-firm-registration-services</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>http://vjtaxconsultancypvtltd.in/services/labour-license-compliance</loc>
-    <lastmod>2026-11-15</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>http://vjtaxconsultancypvtltd.in/services/fssai-registration-license</loc>
-    <lastmod>2026-11-15</lastmod>
+    <loc>https://www.vjtaxconsultancypvtltd.in/services/msme-online-registration-services</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>http://vjtaxconsultancypvtltd.in/services/loan-services</loc>
-    <lastmod>2026-11-15</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>http://vjtaxconsultancypvtltd.in/services/insurance-services</loc>
-    <lastmod>2026-11-15</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>http://vjtaxconsultancypvtltd.in/services/real-estate-consultancy</loc>
-    <lastmod>2026-11-15</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
   </url>
 </urlset>

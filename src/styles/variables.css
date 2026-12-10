@@ -1,60 +1,64 @@
 /**
- * VJ Tax Consultancy Private Limited - Design Tokens
- * Apple-Inspired Minimalist Design System
- * 
+ * VJ Tax Consultancy Private Limited - Executive Design System Tokens
+ *
  * Palette:
- * - Canvas: Warm off-white (#FBFBFD) & light neutral grey (#F5F5F7)
- * - Surface: Pure white (#FFFFFF)
- * - Text: Apple Charcoal (#1D1D1F) & Muted Grey (#6E6E73)
- * - Brand Accent: Sophisticated Emerald (#047857) & Vibrant (#059669)
- * - Secondary Accent: Subtle Mint (#10B981)
+ * - Primary Dark Brand: Midnight Forest (#0B221B) & Deep Pine (#102E25)
+ * - Tinted Section Canvases: Slate Mist (#F2F5F3), Sage Wash (#E4EEE9), Warm Sand (#F6F3EC)
+ * - Elevated Surfaces: Pure Crisp White (#FFFFFF)
+ * - Ink Typography: Deep Charcoal (#0F172A) & Slate (#475569)
+ * - Brand Accent: Executive Emerald (#046C4E), Mint (#10B981), Champagne Gold (#B45309 / #D97706)
  */
 
 :root {
-  /* Canvas & Backgrounds */
-  --bg-body: #FBFBFD;
+  /* Canvas & Richly Tinted Backgrounds */
+  --bg-body: #F2F5F3;
   --bg-surface: #FFFFFF;
-  --bg-surface-alt: #F5F5F7;
+  --bg-surface-alt: #E4EEE9;
+  --bg-surface-warm: #F6F3EC;
+  --bg-surface-tint: #EDF4F0;
   --bg-surface-elevated: #FFFFFF;
-  --bg-dark: #111827;
-  --bg-dark-secondary: #0B0F19;
+  --bg-dark: #0B221B;
+  --bg-dark-secondary: #123329;
 
   /* Typography Colors */
-  --text-primary: #1D1D1F;
-  --text-secondary: #6E6E73;
-  --text-muted: #86868B;
-  --text-light: #A1A1A6;
+  --text-primary: #0F172A;
+  --text-secondary: #334155;
+  --text-muted: #64748B;
+  --text-light: #94A3B8;
   --color-white: #FFFFFF;
   --text-inverse: #FFFFFF;
-  --text-inverse-muted: #D1D5DB;
+  --text-inverse-muted: #CBD5E1;
 
-  /* Brand Accents - Restrained Emerald & Mint */
-  --color-primary: #047857;          /* Refined Emerald */
-  --color-primary-dark: #065F46;     /* Deep Forest */
-  --color-primary-deep: #064E3B;     /* Obsidian Emerald */
+  /* Brand Accents - Executive Emerald & Mint */
+  --color-primary: #046C4E;          /* Signature Emerald */
+  --color-primary-dark: #03543F;     /* Deep Forest Emerald */
+  --color-primary-deep: #023E2E;     /* Obsidian Emerald */
   --color-primary-light: #059669;    /* Bright Emerald */
   --color-primary-50: #ECFDF5;       /* Ultra-soft tint */
   --color-primary-100: #D1FAE5;      /* Soft mint wash */
-  --color-primary-200: #A7F3D0;      /* Accent tint */
+  --color-primary-200: #A7F3D0;      /* Accent border tint */
 
-  /* Secondary Accent - Fresh Mint */
+  /* Secondary Accent - Fresh Mint & Warm Gold Highlight */
   --color-secondary: #10B981;
   --color-secondary-light: #34D399;
   --color-secondary-dark: #059669;
+  --color-gold: #B45309;
+  --color-gold-accent: #D97706;
+  --color-gold-soft: #FEF3C7;
 
   /* Subtle Accent / Pill Highlights */
-  --color-accent: #047857;
-  --color-accent-hover: #065F46;
+  --color-accent: #046C4E;
+  --color-accent-hover: #03543F;
   --color-accent-light: #ECFDF5;
   --color-accent-border: #D1FAE5;
-  --color-mint-glow: rgba(16, 185, 129, 0.2);
+  --color-mint-glow: rgba(16, 185, 129, 0.25);
 
   /* Hairlines & Borders */
-  --border-hairline: rgba(0, 0, 0, 0.07);
-  --border-light: #E5E7EB;
-  --border-medium: #D1D5DB;
-  --border-dark: rgba(255, 255, 255, 0.12);
-  --border-accent: rgba(4, 120, 87, 0.2);
+  --border-hairline: rgba(11, 34, 27, 0.1);
+  --border-light: #DCE5E0;
+  --border-medium: #C5D4CC;
+  --border-dark: rgba(255, 255, 255, 0.14);
+  --border-accent: rgba(4, 108, 78, 0.28);
 
   /* Status / Functional */
   --color-success: #059669;
@@ -80,34 +84,35 @@
   --space-32: 8rem;     /* 128px */
 
   /* Layout Max Widths */
-  --container-max: 1200px;
-  --container-narrow: 840px;
-  --header-height: 72px;
+  --container-max: 1240px;
+  --container-narrow: 880px;
+  --header-height: 74px;
   --header-height-mobile: 64px;
 
-  /* Border Radii (Apple-inspired curves) */
-  --radius-xs: 4px;
-  --radius-sm: 8px;
-  --radius-md: 12px;
-  --radius-lg: 16px;
-  --radius-xl: 22px;
-  --radius-2xl: 28px;
-  --radius-full: 980px;
+  /* Border Radii */
+  --radius-xs: 6px;
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 18px;
+  --radius-xl: 24px;
+  --radius-2xl: 32px;
+  --radius-full: 9999px;
 
-  /* Apple-Style Soft Ambient Shadows */
-  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.03);
-  --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.04);
-  --shadow-md: 0 4px 14px rgba(0, 0, 0, 0.05);
-  --shadow-lg: 0 10px 28px rgba(0, 0, 0, 0.06);
-  --shadow-xl: 0 20px 40px rgba(0, 0, 0, 0.08);
-  --shadow-card: 0 2px 10px rgba(0, 0, 0, 0.03), 0 1px 2px rgba(0, 0, 0, 0.02);
-  --shadow-card-hover: 0 14px 36px rgba(0, 0, 0, 0.08), 0 2px 6px rgba(0, 0, 0, 0.03);
-  --shadow-floating: 0 16px 48px rgba(0, 0, 0, 0.09);
+  /* Ambient Architectural Shadows */
+  --shadow-xs: 0 1px 2px rgba(11, 34, 27, 0.05);
+  --shadow-sm: 0 2px 10px rgba(11, 34, 27, 0.06);
+  --shadow-md: 0 8px 20px rgba(11, 34, 27, 0.08);
+  --shadow-lg: 0 16px 38px -6px rgba(11, 34, 27, 0.1);
+  --shadow-xl: 0 24px 54px -12px rgba(11, 34, 27, 0.14);
+  --shadow-card: 0 2px 6px rgba(11, 34, 27, 0.04), 0 10px 26px -8px rgba(11, 34, 27, 0.07);
+  --shadow-card-hover: 0 20px 42px -10px rgba(4, 108, 78, 0.18), 0 4px 14px rgba(11, 34, 27, 0.06);
+  --shadow-floating: 0 24px 60px -12px rgba(11, 34, 27, 0.26);
+  --shadow-emerald: 0 10px 28px -4px rgba(4, 108, 78, 0.32);
 
-  /* Transitions (Apple fluid easing) */
-  --transition-fast: 180ms cubic-bezier(0.25, 0.1, 0.25, 1);
-  --transition-normal: 280ms cubic-bezier(0.25, 0.1, 0.25, 1);
-  --transition-slow: 450ms cubic-bezier(0.25, 0.1, 0.25, 1);
+  /* Transitions */
+  --transition-fast: 180ms cubic-bezier(0.22, 1, 0.36, 1);
+  --transition-normal: 300ms cubic-bezier(0.22, 1, 0.36, 1);
+  --transition-slow: 500ms cubic-bezier(0.22, 1, 0.36, 1);
 
   /* Z-Index Hierarchy */
   --z-base: 1;

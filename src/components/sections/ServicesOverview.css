@@ -1,6 +1,16 @@
 .services-overview {
-  background-color: var(--bg-surface);
+  background-color: var(--bg-body);
   border-bottom: 1px solid var(--border-hairline);
+}
+
+.services-overview .segmented-control {
+  background-color: var(--bg-surface);
+  box-shadow: var(--shadow-xs);
+}
+
+.services-overview .segmented-control-btn--active {
+  background-color: var(--color-primary);
+  color: #FFFFFF;
 }
 
 .services-overview__filter-wrap {
