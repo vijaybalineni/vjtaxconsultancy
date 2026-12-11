@@ -5,6 +5,7 @@ import { SectionHeader } from '@/components/common/SectionHeader';
 import { TrustSection } from '@/components/sections/TrustSection';
 import { WhyChooseUs } from '@/components/sections/WhyChooseUs';
 import { CTASection } from '@/components/sections/CTASection';
+import { COMPANY_INFO } from '@/data/company';
 import { Button } from '@/components/buttons/Button';
 import { AssetIcon } from '@/components/common/AssetIcon';
 import { useScrollReveal } from '@/hooks/useScrollReveal';
@@ -15,6 +16,66 @@ import officeImg2 from '@/assets/images/VJ Tax Consulting Services Office 2.png'
 import staffImg1 from '@/assets/images/VJ Tax Consulting Services Staff 1.png';
 import staffImg2 from '@/assets/images/VJ Tax Consulting Services Staff 2.png';
 import './AboutPage.css';
+
+const HOME_PAGE_URL = 'https://www.vjtaxconsultancypvtltd.in/';
+const ABOUT_PAGE_URL = `${HOME_PAGE_URL}about-us`;
+const ORGANIZATION_ID = `${HOME_PAGE_URL}#organization`;
+const WEBSITE_ID = `${HOME_PAGE_URL}#website`;
+const BREADCRUMB_ID = `${ABOUT_PAGE_URL}#breadcrumb`;
+
+const ABOUT_PAGE_SCHEMA = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Organization',
+      '@id': ORGANIZATION_ID,
+      name: COMPANY_INFO.legalName,
+      url: HOME_PAGE_URL,
+    },
+    {
+      '@type': 'AboutPage',
+      '@id': `${ABOUT_PAGE_URL}#webpage`,
+      url: ABOUT_PAGE_URL,
+      name: 'About Us | VJ Tax Consultancy Private Limited',
+      isPartOf: {
+        '@id': WEBSITE_ID,
+      },
+      about: {
+        '@id': ORGANIZATION_ID,
+      },
+      breadcrumb: {
+        '@id': BREADCRUMB_ID,
+      },
+    },
+    {
+      '@type': 'WebSite',
+      '@id': WEBSITE_ID,
+      url: HOME_PAGE_URL,
+      name: COMPANY_INFO.legalName,
+      publisher: {
+        '@id': ORGANIZATION_ID,
+      },
+    },
+    {
+      '@type': 'BreadcrumbList',
+      '@id': BREADCRUMB_ID,
+      itemListElement: [
+        {
+          '@type': 'ListItem',
+          position: 1,
+          name: 'Home',
+          item: HOME_PAGE_URL,
+        },
+        {
+          '@type': 'ListItem',
+          position: 2,
+          name: 'About Us',
+          item: ABOUT_PAGE_URL,
+        },
+      ],
+    },
+  ],
+};
 
 /**
  * AboutPage Component
@@ -31,6 +92,7 @@ export function AboutPage() {
         exactTitle={true}
         description="VJ Tax Consultancy, founded by Vijay Balineni, offers professional tax, accounting, GST and income tax consultancy services to individuals and businesses across India"
         canonical="https://www.vjtaxconsultancypvtltd.in/about-us"
+        structuredData={ABOUT_PAGE_SCHEMA}
       />
 
       {/* Page Header (Apple Warm Canvas) */}

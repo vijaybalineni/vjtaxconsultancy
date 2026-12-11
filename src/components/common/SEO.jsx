@@ -15,6 +15,7 @@ export function SEO({
   ogType = 'website',
   ogImage = `${SITE_METADATA.siteUrl}/images/vj-logo.png`,
   keywords,
+  structuredData: customStructuredData,
 }) {
   const fullTitle = exactTitle && title
     ? title
@@ -32,7 +33,7 @@ export function SEO({
     'Tax Consultancy Services, Income Tax Filing, GST Registration, GST Returns, TDS Filing, Company Registration, MSME Registration, Business Compliance, Digital Signature Certificate, Tax Consultancy in Tirupati, Tax and Business Consultancy Services in India';
 
   // Schema.org LocalBusiness & ProfessionalService Structured Data
-  const structuredData = {
+  const defaultStructuredData = {
     '@context': 'https://schema.org',
     '@type': 'AccountingService',
     name: COMPANY_INFO.legalName,
@@ -69,6 +70,7 @@ export function SEO({
     },
     priceRange: '₹₹',
   };
+  const jsonLdData = customStructuredData || defaultStructuredData;
 
   return (
     <Helmet>
@@ -97,7 +99,7 @@ export function SEO({
 
       {/* JSON-LD Structured Data */}
       <script type="application/ld+json">
-        {JSON.stringify(structuredData)}
+        {JSON.stringify(jsonLdData)}
       </script>
     </Helmet>
   );
