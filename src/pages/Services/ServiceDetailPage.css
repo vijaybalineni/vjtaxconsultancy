@@ -28,18 +28,14 @@
   align-items: center;
 }
 
-@media (min-width: 1024px) {
-  .detail-hero__grid {
-    grid-template-columns: 1.2fr 0.8fr;
-    gap: var(--space-12);
-  }
-}
-
 .detail-hero__inner {
   max-width: 840px;
 }
 
 .detail-hero__media {
+  width: 100%;
+  max-width: 620px;
+  margin: 0 auto;
   border-radius: var(--radius-2xl);
   overflow: hidden;
   border: 1px solid rgba(52, 211, 153, 0.25);
@@ -48,9 +44,20 @@
 
 .detail-hero__img {
   width: 100%;
-  aspect-ratio: 16 / 10;
-  object-fit: cover;
+  height: 600px;
   display: block;
+}
+
+@media (min-width: 1024px) {
+  .detail-hero__grid {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-10);
+    align-items: center;
+  }
+
+  .detail-hero__media {
+    margin: 0 0 0 auto;
+  }
 }
 
 .detail-hero__badge {

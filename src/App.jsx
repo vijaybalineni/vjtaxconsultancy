@@ -11,9 +11,6 @@ import { HomePage } from '@/pages/Home/HomePage';
 const AboutPage = lazy(() =>
   import('@/pages/About/AboutPage').then((m) => ({ default: m.AboutPage }))
 );
-const ServicesPage = lazy(() =>
-  import('@/pages/Services/ServicesPage').then((m) => ({ default: m.ServicesPage }))
-);
 const ServiceDetailPage = lazy(() =>
   import('@/pages/Services/ServiceDetailPage').then((m) => ({ default: m.ServiceDetailPage }))
 );
@@ -53,7 +50,6 @@ export function App() {
                 <Route index element={<HomePage />} />
                 <Route path="about-us" element={<AboutPage />} />
                 <Route path="about" element={<Navigate to="/about-us" replace />} />
-                <Route path="services" element={<ServicesPage />} />
                 <Route path="services/:slug" element={<ServiceDetailPage />} />
                 <Route path="contact" element={<ContactPage />} />
                 <Route path="privacy-policy" element={<PrivacyPolicyPage />} />

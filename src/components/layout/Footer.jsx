@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { MapPin, Phone, MessageSquare, ShieldCheck } from 'lucide-react';
+import { MapPin, Phone, MessageSquare } from 'lucide-react';
 import { COMPANY_INFO } from '@/data/company';
 import { FOOTER_SECTIONS } from '@/data/navigation';
 import { Button } from '@/components/buttons/Button';
@@ -42,19 +42,8 @@ export function Footer() {
             </Link>
             <div className="site-footer__tagline">{COMPANY_INFO.tagline}</div>
             <p className="site-footer__desc">
-              {COMPANY_INFO.brandStatement} Premier Indian corporate advisory providing end-to-end
-              taxation, company incorporation, regulatory registrations, loans, and real estate
-              consulting.
+              Get expert tax consultancy services in India. VJ Tax Consulting offers tax planning, GST, income tax, TDS and corporate tax solutions for businesses
             </p>
-
-            <div className="site-footer__badge-row">
-              <span className="badge badge-dark">
-                <ShieldCheck size={12} aria-hidden="true" />
-                <span>{COMPANY_INFO.experienceYears}</span>
-              </span>
-              <span className="badge badge-dark">{COMPANY_INFO.clientsServed}</span>
-              <span className="badge badge-dark">PAN India Service</span>
-            </div>
           </div>
 
           {/* Column 2: Quick Links */}

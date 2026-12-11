@@ -5,6 +5,7 @@ import { SectionHeader } from '@/components/common/SectionHeader';
 import { Button } from '@/components/buttons/Button';
 import { AssetIcon } from '@/components/common/AssetIcon';
 import { useScrollReveal } from '@/hooks/useScrollReveal';
+import whyChooseImg from '@/assets/images/Why Choose VJ Tax Consulting Service.jpg';
 import './WhyChooseUs.css';
 
 /**
@@ -124,19 +125,13 @@ export function WhyChooseUs({ isHomepage = false, isAboutPage = false }) {
                 VJ Tax Consulting Service is a trusted tax consulting and professional services across India, committed to simplifying taxation, business compliance We seek to efficiently facilitate clients’ taxation, business and professional service needs by providing expert consultancy advice.
               </p>
 
-              <div className="why-bento__spotlight-stats">
-                <div className="why-bento__stat-pill">
-                  <span className="why-bento__stat-val">5,000+</span>
-                  <span className="why-bento__stat-name">Clients Guided</span>
-                </div>
-                <div className="why-bento__stat-pill">
-                  <span className="why-bento__stat-val">PAN India</span>
-                  <span className="why-bento__stat-name">Digital Access</span>
-                </div>
-                <div className="why-bento__stat-pill">
-                  <span className="why-bento__stat-val">100%</span>
-                  <span className="why-bento__stat-name">Verified Guidance</span>
-                </div>
+              <div className="why-bento__spotlight-media">
+                <img
+                  src={whyChooseImg}
+                  alt="Why Choose VJ Tax Consulting Service"
+                  className="why-bento__spotlight-img"
+                  loading="lazy"
+                />
               </div>
 
               <div className="why-bento__spotlight-cta">

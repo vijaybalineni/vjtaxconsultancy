@@ -89,6 +89,77 @@
   gap: var(--space-3);
 }
 
+/* Executive Founder Portrait Card */
+.about-founder-card {
+  width: 100%;
+  max-width: 380px;
+  margin: 0 auto;
+  background: var(--bg-surface);
+  border-radius: var(--radius-2xl);
+  border: 1px solid var(--border-hairline);
+  box-shadow: var(--shadow-xl);
+  padding: var(--space-3);
+  transition: transform var(--transition-normal), box-shadow var(--transition-normal), border-color var(--transition-normal);
+}
+
+@media (min-width: 1024px) {
+  .about-founder-card {
+    margin: 0 0 0 auto;
+  }
+}
+
+.about-founder-card:hover {
+  border-color: var(--border-accent);
+  box-shadow: var(--shadow-card-hover);
+}
+
+.about-founder-card__media {
+  border-radius: calc(var(--radius-2xl) - var(--space-2));
+  overflow: hidden;
+  aspect-ratio: 4 / 5;
+  background-color: var(--bg-surface-alt);
+}
+
+.about-founder-card__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+  transition: transform 550ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.about-founder-card:hover .about-founder-card__img {
+  transform: scale(1.02);
+}
+
+.about-founder-card__footer {
+  padding: var(--space-4) var(--space-3) var(--space-2) var(--space-3);
+  text-align: center;
+}
+
+.about-founder-card__name {
+  font-size: var(--font-size-base);
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: -0.015em;
+  line-height: 1.25;
+}
+
+.about-founder-card__role {
+  font-size: var(--font-size-xs);
+  font-weight: 600;
+  color: var(--color-primary);
+  margin-top: 2px;
+}
+
+/* Expertise Section */
+.about-expertise-section {
+  background-color: var(--bg-surface-warm);
+  border-top: 1px solid var(--border-hairline);
+  border-bottom: 1px solid var(--border-hairline);
+}
+
 /* Corporate Profile Summary Card */
 .about-summary-card {
   background: var(--bg-surface);
@@ -98,17 +169,46 @@
   padding: var(--space-8);
 }
 
+.about-summary-card--split {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-8);
+  align-items: center;
+}
+
+@media (min-width: 1024px) {
+  .about-summary-card--split {
+    grid-template-columns: 0.92fr 1.08fr;
+    gap: var(--space-10);
+    padding: var(--space-10);
+  }
+}
+
 .about-summary-card__media {
   margin-bottom: var(--space-5);
   border-radius: var(--radius-xl);
   overflow: hidden;
+  border: 1px solid var(--border-hairline);
+}
+
+.about-summary-card--split .about-summary-card__media {
+  margin-bottom: 0;
 }
 
 .about-summary-card__img {
   width: 100%;
-  aspect-ratio: 16 / 9;
+  aspect-ratio: 16 / 10;
   object-fit: cover;
   display: block;
+}
+
+.about-summary-card__body {
+  display: flex;
+  flex-direction: column;
+}
+
+.about-summary-card__body .about-philosophy__desc:last-child {
+  margin-bottom: 0;
 }
 
 .about-summary-card__header {
@@ -239,4 +339,85 @@
   display: flex;
   flex-direction: column;
   gap: var(--space-2);
+}
+
+/* Tirupati Head Office & Staff Editorial Gallery */
+.about-gallery {
+  margin-top: var(--space-10);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.about-gallery__row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-6);
+}
+
+@media (min-width: 768px) {
+  .about-gallery__row--team {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .about-gallery__row--office {
+    grid-template-columns: 0.38fr 0.62fr;
+    align-items: stretch;
+  }
+}
+
+.about-gallery__card {
+  background: var(--bg-surface);
+  border-radius: var(--radius-2xl);
+  border: 1px solid var(--border-hairline);
+  box-shadow: var(--shadow-lg);
+  padding: var(--space-2);
+  overflow: hidden;
+  transition: border-color var(--transition-normal), box-shadow var(--transition-normal);
+}
+
+.about-gallery__card:hover {
+  border-color: var(--border-accent);
+  box-shadow: var(--shadow-card-hover);
+}
+
+.about-gallery__img {
+  width: 100%;
+  display: block;
+  border-radius: calc(var(--radius-2xl) - var(--space-1));
+  object-fit: cover;
+  transition: transform 550ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.about-gallery__card:hover .about-gallery__img {
+  transform: scale(1.02);
+}
+
+.about-gallery__img--office-portrait {
+  aspect-ratio: 4 / 5;
+  object-position: center 42%;
+}
+
+.about-gallery__img--office-wide {
+  aspect-ratio: 16 / 9;
+  object-position: center;
+}
+
+.about-gallery__img--team {
+  aspect-ratio: 4 / 3;
+  object-position: center top;
+}
+
+@media (min-width: 1024px) {
+  .about-gallery__row--office .about-gallery__card {
+    height: 460px;
+  }
+
+  .about-gallery__img--office-portrait,
+  .about-gallery__img--office-wide {
+    height: 100%;
+    aspect-ratio: auto;
+  }
 }

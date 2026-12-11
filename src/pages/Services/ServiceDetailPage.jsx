@@ -11,7 +11,6 @@ import {
 import { SEO } from '@/components/common/SEO';
 import { SectionHeader } from '@/components/common/SectionHeader';
 import { FAQSection } from '@/components/sections/FAQSection';
-import { ContactForm } from '@/components/forms/ContactForm';
 import { Button } from '@/components/buttons/Button';
 import { AssetIcon } from '@/components/common/AssetIcon';
 import { NotFoundPage } from '@/pages/NotFound/NotFoundPage';
@@ -71,7 +70,7 @@ export function ServiceDetailPage() {
       {/* Hero Header */}
       <section className="detail-hero">
         <div className="container">
-          <Link to="/services" className="detail-hero__back-link">
+          <Link to="/#services-overview" className="detail-hero__back-link">
             <ArrowLeft size={14} aria-hidden="true" />
             <span>Back to All Practice Areas</span>
           </Link>
@@ -296,19 +295,6 @@ export function ServiceDetailPage() {
       {faqs && faqs.length > 0 && (
         <FAQSection key={slug} faqs={faqs} title={faqHeading} subtitle="" />
       )}
-
-      {/* Embedded Contextual Consultation Request */}
-      <section className="section section-alt">
-        <div className="container container-narrow">
-          <SectionHeader
-            badge="CONSULTATION DESK"
-            badgeVariant="primary"
-            title={`Get Started with ${title}`}
-            subtitle="Submit your details below or message us directly on WhatsApp to initiate your compliance filing."
-          />
-          <ContactForm initialServiceSlug={slug} />
-        </div>
-      </section>
     </>
   );
 }

@@ -1,9 +1,7 @@
 import React, { useState } from 'react';
-import { ArrowRight } from 'lucide-react';
 import { SERVICES_DATA, SERVICE_CATEGORIES } from '@/data/services';
 import { ServiceCard } from '@/components/cards/ServiceCard';
 import { SectionHeader } from '@/components/common/SectionHeader';
-import { Button } from '@/components/buttons/Button';
 import { useScrollReveal } from '@/hooks/useScrollReveal';
 import gstImg from '@/assets/images/VJ Tax Consultancy GST Services 1.jpg';
 import incomeTaxImg from '@/assets/images/VJ Tax Consultancy Income Tax Services.jpg';
@@ -75,7 +73,7 @@ const HOMEPAGE_CORE_SERVICES = [
  * Apple-inspired practice areas showcase with segmented pill filtering,
  * asymmetric layout accents, and refined card presentations.
  */
-export function ServicesOverview({ limit = 6, showFilter = true, showViewAllBtn = true }) {
+export function ServicesOverview({ limit = 6, showFilter = true }) {
   const [activeCategory, setActiveCategory] = useState('All');
   const [sectionRef, isVisible] = useScrollReveal({ threshold: 0.1 });
 
@@ -124,21 +122,6 @@ export function ServicesOverview({ limit = 6, showFilter = true, showViewAllBtn 
             <ServiceCard key={service.id} service={service} />
           ))}
         </div>
-
-        {/* View All CTA */}
-        {showViewAllBtn && (
-          <div className="services-overview__footer-cta">
-            <Button
-              to="/services"
-              variant="primary"
-              size="lg"
-              icon={<ArrowRight size={16} />}
-              iconPosition="right"
-            >
-              Explore All Services &amp; Deliverables
-            </Button>
-          </div>
-        )}
       </div>
     </section>
   );

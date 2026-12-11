@@ -5,7 +5,6 @@
 export const APP_ROUTES = {
   HOME: '/',
   ABOUT: '/about',
-  SERVICES: '/services',
   CONTACT: '/contact',
   PRIVACY_POLICY: '/privacy-policy',
 };

@@ -1,6 +1,6 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { NavLink, Link, useLocation } from 'react-router-dom';
-import { ChevronDown, ArrowRight } from 'lucide-react';
+import { ChevronDown } from 'lucide-react';
 import { NAV_LINKS, SERVICE_NAV_CATEGORIES } from '@/data/navigation';
 import { AssetIcon } from '@/components/common/AssetIcon';
 import './Navbar.css';
@@ -99,17 +99,6 @@ export function Navbar({ className = '' }) {
                       </ul>
                     </div>
                   ))}
-
-                  <div className="navbar__dropdown-footer">
-                    <Link
-                      to="/services"
-                      className="navbar__dropdown-footer-link"
-                      onClick={() => setDropdownOpen(false)}
-                    >
-                      <span>Explore All Practice Areas</span>
-                      <ArrowRight size={14} aria-hidden="true" />
-                    </Link>
-                  </div>
                 </div>
               </li>
             );

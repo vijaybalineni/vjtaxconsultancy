@@ -4,30 +4,53 @@ import { COMPANY_INFO } from '@/data/company';
 import { Button } from '@/components/buttons/Button';
 import { useScrollReveal } from '@/hooks/useScrollReveal';
 import heroBannerImg from '@/assets/images/Hero Section.png';
+import heroConsultancyImg from '@/assets/images/Professional Tax Consultancy Services in India.jpg';
 import './Hero.css';
 
 /**
- * Hero Section Component
- * Full-view launch hero banner paired with an executive split editorial stage
- * and obsidian-forest intelligence showcase card.
+ * Full-View Edge-to-Edge Hero Image Banner with interactive consultation CTA
  */
-export function Hero() {
+export function HeroBanner({ isVisible = true }) {
+  return (
+    <div className={`hero-section__banner reveal ${isVisible ? 'reveal--visible' : ''}`}>
+      <img
+        src={heroBannerImg}
+        alt="Trusted Tax Consultancy Services in India - VJ Tax Consulting"
+        className="hero-section__banner-img"
+        loading="eager"
+        fetchPriority="high"
+      />
+      <div className="hero-section__banner-overlay">
+        <Button
+          to="/contact"
+          variant="primary"
+          size="lg"
+          className="hero-section__banner-cta"
+          icon={<ArrowRight size={16} />}
+          iconPosition="right"
+        >
+          Book Your Consultation Today
+        </Button>
+      </div>
+    </div>
+  );
+}
+
+/**
+ * Hero Section Component
+ * Executive split editorial stage and framed advisory visual showcase.
+ */
+export function Hero({ showBanner = true }) {
   const [heroRef, isVisible] = useScrollReveal({ threshold: 0.1 });
 
   return (
-    <section className="hero-section" ref={heroRef}>
+    <section
+      className={`hero-section ${!showBanner ? 'hero-section--no-banner' : ''}`.trim()}
+      ref={heroRef}
+    >
       <div className="hero-section__aura" aria-hidden="true" />
 
-      {/* Full-View Edge-to-Edge Hero Image Banner visible immediately on launch */}
-      <div className={`hero-section__banner reveal ${isVisible ? 'reveal--visible' : ''}`}>
-        <img
-          src={heroBannerImg}
-          alt="Trusted Tax Consultancy Services in India - VJ Tax Consulting"
-          className="hero-section__banner-img"
-          loading="eager"
-          fetchPriority="high"
-        />
-      </div>
+      {showBanner && <HeroBanner isVisible={isVisible} />}
 
       <div className="container">
         <div className="hero-section__inner">
@@ -60,7 +83,7 @@ export function Hero() {
 
             <div className={`hero-section__actions reveal reveal-delay-3 ${isVisible ? 'reveal--visible' : ''}`}>
               <Button
-                to="/services"
+                to="/#services-overview"
                 variant="primary"
                 size="lg"
                 icon={<ArrowRight size={16} />}
@@ -78,42 +101,16 @@ export function Hero() {
             </div>
           </div>
 
-          {/* Right Column: Obsidian-Forest Executive Metric Capsule */}
+          {/* Right Column: Editorial Consultancy Image */}
           <div className={`hero-section__showcase reveal reveal-delay-4 ${isVisible ? 'reveal--visible' : ''}`}>
-            <div className="hero-section__glass-card">
-              <div className="hero-section__glass-glow" aria-hidden="true" />
-              <div className="hero-section__glass-header">
-                <div className="hero-section__glass-brand">
-                  <div className="hero-section__glass-dot" />
-                  <span>VJ Compliance Intelligence Suite</span>
-                </div>
-                <span className="badge badge-dark">10 Years Service</span>
-              </div>
-
-              <div className="hero-section__glass-grid">
-                <div className="hero-section__glass-stat">
-                  <div className="hero-section__glass-number">10+</div>
-                  <div className="hero-section__glass-label">Years of Advisory</div>
-                  <div className="hero-section__glass-sub">Decade of tax &amp; ROC mastery</div>
-                </div>
-
-                <div className="hero-section__glass-stat">
-                  <div className="hero-section__glass-number">5,000+</div>
-                  <div className="hero-section__glass-label">Satisfied Clients</div>
-                  <div className="hero-section__glass-sub">Salaried, startups &amp; MSMEs</div>
-                </div>
-
-                <div className="hero-section__glass-stat">
-                  <div className="hero-section__glass-number">PAN India</div>
-                  <div className="hero-section__glass-label">Complete Coverage</div>
-                  <div className="hero-section__glass-sub">All 28 States &amp; UTs</div>
-                </div>
-
-                <div className="hero-section__glass-stat">
-                  <div className="hero-section__glass-number">6</div>
-                  <div className="hero-section__glass-label">Core Practice Suites</div>
-                  <div className="hero-section__glass-sub">ITR, GST, TDS, DSC, Co. Reg, MSME</div>
-                </div>
+            <div className="hero-section__visual-frame">
+              <div className="hero-section__visual-media">
+                <img
+                  src={heroConsultancyImg}
+                  alt="Professional Tax Consultancy Services in India"
+                  className="hero-section__visual-img"
+                  loading="eager"
+                />
               </div>
             </div>
           </div>

@@ -9,6 +9,11 @@ import { Button } from '@/components/buttons/Button';
 import { AssetIcon } from '@/components/common/AssetIcon';
 import { useScrollReveal } from '@/hooks/useScrollReveal';
 import aboutUsImg from '@/assets/images/VJ Tax Consultancy Services About Us Page.jpg';
+import founderImg from '@/assets/images/Vijay Balieni.jpeg';
+import officeImg1 from '@/assets/images/VJ Tax Consulting Services Office 1.png';
+import officeImg2 from '@/assets/images/VJ Tax Consulting Services Office 2.png';
+import staffImg1 from '@/assets/images/VJ Tax Consulting Services Staff 1.png';
+import staffImg2 from '@/assets/images/VJ Tax Consulting Services Staff 2.png';
 import './AboutPage.css';
 
 /**
@@ -80,23 +85,45 @@ export function AboutPage() {
                 >
                   Book your Consultation Now
                 </Button>
-                <Button to="/services" variant="outline" size="md">
+                <Button to="/#services-overview" variant="outline" size="md">
                   Explore Practice Areas
                 </Button>
               </div>
             </div>
 
-            {/* Expertise Card with About Us Image */}
-            <div className="about-summary-card">
-              <div className="about-summary-card__media">
+            {/* Founder Portrait Frame */}
+            <div className="about-founder-card">
+              <div className="about-founder-card__media">
                 <img
-                  src={aboutUsImg}
-                  alt="VJ Tax Consultancy Services – Professional Tax Consultants in India"
-                  className="about-summary-card__img"
-                  loading="lazy"
+                  src={founderImg}
+                  alt="Vijay Balieni - Founder, VJ Tax Consultancy Services"
+                  className="about-founder-card__img"
+                  loading="eager"
                 />
               </div>
+              <div className="about-founder-card__footer">
+                <div className="about-founder-card__name">Vijay Balieni</div>
+                <div className="about-founder-card__role">Founder, VJ Tax Consultancy Services</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
 
+      {/* Expertise in Taxation and Accounting Services */}
+      <section className="section about-expertise-section">
+        <div className="container">
+          <div className="about-summary-card about-summary-card--split">
+            <div className="about-summary-card__media">
+              <img
+                src={aboutUsImg}
+                alt="VJ Tax Consultancy Services – Professional Tax Consultants in India"
+                className="about-summary-card__img"
+                loading="lazy"
+              />
+            </div>
+
+            <div className="about-summary-card__body">
               <div className="about-summary-card__header">
                 <h2 className="about-summary-card__title">
                   Our Expertise in Taxation and Accounting Services
@@ -107,7 +134,7 @@ export function AboutPage() {
                 <p className="about-philosophy__desc">
                   At VJ Tax Consultancy Services, we recognize that accurate financial management and regulatory compliance are essential for individuals and businesses. As an accountant and tax consultant, our focus is on supporting clients with their taxation and accounting-related requirements while maintaining accuracy, transparency, and professional responsibility.
                 </p>
-                <p className="about-value-card__desc">
+                <p className="about-philosophy__desc">
                   As an accounting &amp; tax consultant, we aim to simplify complex financial and regulatory procedures by offering organised guidance and practical consultancy solutions.
                 </p>
               </div>
@@ -196,6 +223,48 @@ export function AboutPage() {
           <p className="about-philosophy__desc">
             From our head office in Tirupati, Andhra Pradesh, we look forward to supporting individuals, entrepreneurs, and businesses across India with their taxation, accounting, and business compliance requirements.
           </p>
+        </div>
+
+        <div className="container">
+          <div className="about-gallery">
+            <div className="about-gallery__row about-gallery__row--office">
+              <div className="about-gallery__card about-gallery__card--office-portrait">
+                <img
+                  src={officeImg1}
+                  alt="VJ Tax Consulting Services Head Office Desk in Tirupati"
+                  className="about-gallery__img about-gallery__img--office-portrait"
+                  loading="lazy"
+                />
+              </div>
+              <div className="about-gallery__card about-gallery__card--office-wide">
+                <img
+                  src={officeImg2}
+                  alt="VJ Tax Consulting Services Office Interior and Service Display"
+                  className="about-gallery__img about-gallery__img--office-wide"
+                  loading="lazy"
+                />
+              </div>
+            </div>
+
+            <div className="about-gallery__row about-gallery__row--team">
+              <div className="about-gallery__card">
+                <img
+                  src={staffImg1}
+                  alt="VJ Tax Consulting Services Staff Group"
+                  className="about-gallery__img about-gallery__img--team"
+                  loading="lazy"
+                />
+              </div>
+              <div className="about-gallery__card">
+                <img
+                  src={staffImg2}
+                  alt="VJ Tax Consulting Services Team at Tirupati Head Office"
+                  className="about-gallery__img about-gallery__img--team"
+                  loading="lazy"
+                />
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 

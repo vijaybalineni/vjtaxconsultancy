@@ -98,14 +98,6 @@ export function MobileMenu({ isOpen, onClose }) {
 
               {servicesExpanded && (
                 <div className="mobile-menu__accordion-content">
-                  <Link
-                    to="/services"
-                    className="mobile-menu__all-services-link"
-                    onClick={onClose}
-                  >
-                    View All Practice Areas &rarr;
-                  </Link>
-
                   {SERVICE_NAV_CATEGORIES.map((catGroup) => (
                     <div key={catGroup.category} className="mobile-menu__subcat-block">
                       <div className="mobile-menu__subcat-title">{catGroup.category}</div>

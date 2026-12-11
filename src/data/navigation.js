@@ -37,7 +37,6 @@ export const FOOTER_SECTIONS = {
   quickLinks: [
     { label: 'Home', path: '/' },
     { label: 'About Us', path: '/about-us' },
-    { label: 'Our Services', path: '/services' },
     { label: 'Contact Us', path: '/contact' },
     { label: 'Privacy Policy', path: '/privacy-policy' },
   ],

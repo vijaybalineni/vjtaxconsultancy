@@ -29,7 +29,7 @@ export function NotFoundPage() {
             <Button to="/" variant="primary" size="md" icon={<Home size={16} />}>
               Return to Homepage
             </Button>
-            <Button to="/services" variant="secondary" size="md">
+            <Button to="/#services-overview" variant="secondary" size="md">
               View All Services
             </Button>
             <Button to="/contact" variant="outline" size="md">
