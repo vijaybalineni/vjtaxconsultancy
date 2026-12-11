@@ -69,169 +69,171 @@
   font-weight: 500;
 }
 
-/* Minimalistic 3-Channel Direct Hub on Soft Sage Tint */
-.contact-channels-section {
-  padding: var(--space-14, 3.5rem) 0;
+/* Contact details and enquiry form */
+.contact-content-section {
+  padding: var(--space-12) 0 var(--space-16);
   background-color: var(--bg-surface-alt);
-  border-bottom: 1px solid var(--border-hairline);
 }
 
-.contact-channels__grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: var(--space-5);
-}
-
-@media (min-width: 768px) {
-  .contact-channels__grid {
-    grid-template-columns: repeat(3, 1fr);
-    gap: var(--space-6);
-  }
-}
-
-.contact-channel-card {
-  background-color: var(--bg-surface);
-  border-radius: var(--radius-xl);
-  border: 1px solid var(--border-hairline);
-  padding: var(--space-6);
-  box-shadow: var(--shadow-xs);
-  display: flex;
-  flex-direction: column;
-  position: relative;
-  transition: transform var(--transition-fast), box-shadow var(--transition-fast), border-color var(--transition-fast);
-}
-
-.contact-channel-card:hover {
-  transform: translateY(-3px);
-  border-color: var(--border-accent);
-  box-shadow: var(--shadow-card-hover);
-}
-
-.contact-channel-card--featured {
-  border-top: 3px solid var(--color-primary);
-  box-shadow: var(--shadow-sm);
-}
-
-.contact-channel-card__header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: var(--space-4);
-}
-
-.contact-channel-card__icon-box {
-  width: 42px;
-  height: 42px;
-  border-radius: var(--radius-md);
-  background-color: var(--color-primary-50);
-  border: 1px solid var(--color-primary-100);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.contact-channel-card__title {
-  font-size: var(--font-size-md);
-  font-weight: 700;
-  color: var(--text-primary);
-  letter-spacing: -0.015em;
-  margin-bottom: var(--space-2);
-}
-
-.contact-channel-card__desc {
-  font-size: var(--font-size-xs);
-  color: var(--text-secondary);
-  line-height: var(--leading-relaxed);
-  margin-bottom: var(--space-5);
-  flex-grow: 1;
-}
-
-.contact-channel-card__footer {
-  margin-top: auto;
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
-}
-
-.contact-channel-card__subtext {
-  font-size: 0.72rem;
-  color: var(--text-muted);
+.contact-content__intro {
+  max-width: 620px;
+  margin: 0 auto var(--space-8);
   text-align: center;
-  margin-top: 4px;
 }
 
-/* Main Intake & Headquarters Workspace on Warm Canvas */
-.contact-main-section {
-  padding: var(--space-16) 0;
-  background-color: var(--bg-surface-warm);
-  border-bottom: 1px solid var(--border-hairline);
+.contact-content__title {
+  margin: var(--space-3) 0 var(--space-2);
+  color: var(--text-primary);
+  font-size: var(--font-size-2xl);
+  font-weight: 700;
+  line-height: 1.2;
 }
 
-.contact-intake__grid {
+.contact-content__subtitle {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: var(--font-size-base);
+  line-height: var(--leading-relaxed);
+}
+
+.contact-content__grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: var(--space-10);
-  align-items: start;
+  gap: var(--space-6);
+  align-items: stretch;
+  max-width: 1060px;
+  margin: 0 auto;
 }
 
-@media (min-width: 1024px) {
-  .contact-intake__grid {
-    grid-template-columns: 1.15fr 0.85fr;
-    gap: var(--space-12);
+@media (min-width: 900px) {
+  .contact-content__grid {
+    grid-template-columns: minmax(0, 1.2fr) minmax(300px, 0.8fr);
+    gap: var(--space-8);
   }
 }
 
 .contact-form-wrapper {
   display: flex;
   flex-direction: column;
+  min-width: 0;
+  padding: var(--space-6);
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-md);
 }
 
-.contact-form-intro {
-  margin-bottom: var(--space-5);
+.contact-form-wrapper .contact-form {
+  flex: 1;
+  padding: 0 !important;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
 }
 
-.contact-form-intro__badge {
-  display: inline-flex;
-  margin-bottom: var(--space-3);
-}
-
-.contact-form-intro__title {
-  font-size: var(--font-size-2xl);
-  font-weight: 700;
+.contact-panel__title {
+  margin: 0 0 var(--space-2);
   color: var(--text-primary);
-  letter-spacing: -0.02em;
-  margin-bottom: var(--space-2);
-  line-height: 1.25;
-}
-
-.contact-form-intro__sub {
-  color: var(--text-secondary);
-  font-size: var(--font-size-sm);
-  margin: 0;
-  line-height: var(--leading-relaxed);
-}
-
-.contact-guarantee-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2);
-  font-size: 0.74rem;
-  color: var(--color-primary-dark);
-  background-color: var(--color-primary-50);
-  border: 1px solid var(--color-primary-200);
-  padding: 0.38rem 0.9rem;
-  border-radius: var(--radius-full);
-  margin-top: var(--space-4);
+  font-size: var(--font-size-lg);
   font-weight: 600;
 }
 
-.contact-guarantee-icon {
-  color: var(--color-primary);
-  flex-shrink: 0;
+.contact-panel__description {
+  margin: 0 0 var(--space-4);
+  color: var(--text-secondary);
+  font-size: var(--font-size-sm);
+  line-height: var(--leading-relaxed);
 }
 
-/* Minimalist FAQ Section on Clean White Surface */
-.contact-faqs-section {
-  padding: var(--space-16) 0;
+.contact-details-panel {
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-6);
   background-color: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-md);
+}
+
+.contact-detail {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-4) 0;
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.contact-detail:first-of-type {
+  padding-top: var(--space-2);
+}
+
+.contact-detail:last-of-type {
+  border-bottom: 0;
+  padding-bottom: var(--space-2);
+}
+
+.contact-detail__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  flex: 0 0 40px;
+  border-radius: var(--radius-md);
+}
+
+.contact-detail__icon--phone {
+  background-color: #eaf2ff;
+}
+
+.contact-detail__icon--whatsapp {
+  background-color: #e8f8ee;
+}
+
+.contact-detail__icon--location {
+  background-color: #fff1e8;
+}
+
+.contact-detail__icon--hours {
+  background-color: #f0edff;
+}
+
+.contact-detail__content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  min-width: 0;
+  color: var(--text-primary);
+  font-size: var(--font-size-sm);
+  line-height: var(--leading-relaxed);
+}
+
+.contact-detail__content a {
+  color: var(--color-primary);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.contact-detail__content a:hover {
+  text-decoration: underline;
+}
+
+.contact-detail__content address {
+  color: var(--text-secondary);
+  font-style: normal;
+}
+
+.contact-detail__label {
+  color: var(--text-muted);
+  font-size: var(--font-size-xs);
+  font-weight: 600;
+}
+
+.contact-details-panel__note {
+  margin: auto 0 0;
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--border-hairline);
+  color: var(--text-secondary);
+  font-size: var(--font-size-xs);
+  line-height: var(--leading-relaxed);
 }

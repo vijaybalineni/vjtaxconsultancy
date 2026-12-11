@@ -236,12 +236,6 @@ Details: ${formData.message.trim() || 'General inquiry'}`;
       <p className="contact-form__disclaimer">
         Your information is kept strictly confidential under professional privacy standards.
       </p>
-
-      <div className="contact-form__note">
-        <strong>Backend Integration Note:</strong> This frontend form features complete client-side
-        validation and pre-packaged WhatsApp dispatch. To connect to an automated email/CRM API,
-        hook your preferred endpoint in <code>ContactForm.jsx:handleSubmit</code>.
-      </div>
     </form>
   );
 }
