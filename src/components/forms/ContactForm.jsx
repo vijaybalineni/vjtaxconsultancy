@@ -20,8 +20,8 @@ const INITIAL_FORM_STATE = {
 
 /**
  * ContactForm Component
- * Fully validated client enquiry form with simulated submission,
- * instant WhatsApp forwarding with pre-filled inputs, and clear integration guidance.
+ * Fully validated client enquiry form with Web3Forms submission
+ * and instant WhatsApp forwarding with pre-filled inputs.
  */
 export function ContactForm({ className = '', initialServiceSlug = '' }) {
   const [searchParams] = useSearchParams();
@@ -90,11 +90,35 @@ export function ContactForm({ className = '', initialServiceSlug = '' }) {
     setStatus('submitting');
 
     try {
-      // Simulate frontend submission (requires backend endpoint or EmailJS/Formspree in production)
-      await new Promise((resolve) => setTimeout(resolve, 750));
+      const serviceTitle =
+        SERVICES_DATA.find((service) => service.slug === formData.service)?.title || formData.service;
+      const formDataToSubmit = new FormData();
+      formDataToSubmit.append('access_key', '6cff6530-c3d4-4100-8d7f-7bd731b78f80');
+      formDataToSubmit.append('subject', `Consultation Request: ${serviceTitle}`);
+      formDataToSubmit.append('from_name', 'VJ Tax Consultancy | Website Enquiry');
+      formDataToSubmit.append('Client Name', formData.fullName.trim());
+      formDataToSubmit.append('Contact Number', formData.phone.trim());
+      formDataToSubmit.append('Email Address', formData.email.trim() || 'Not provided');
+      formDataToSubmit.append('Service Required', serviceTitle);
+      formDataToSubmit.append('Consultation Details', formData.message.trim());
+      if (formData.email.trim()) {
+        formDataToSubmit.append('replyto', formData.email.trim());
+      }
+      formDataToSubmit.append('botcheck', '');
+
+      const response = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        body: formDataToSubmit,
+      });
+      const result = await response.json();
+
+      if (!response.ok || !result.success) {
+        throw new Error(result.message || 'Web3Forms submission failed');
+      }
+
       setStatus('success');
       setFormData(INITIAL_FORM_STATE);
-    } catch (err) {
+    } catch {
       setStatus('error');
     }
   };

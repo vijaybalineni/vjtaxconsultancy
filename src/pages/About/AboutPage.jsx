@@ -10,7 +10,7 @@ import { Button } from '@/components/buttons/Button';
 import { AssetIcon } from '@/components/common/AssetIcon';
 import { useScrollReveal } from '@/hooks/useScrollReveal';
 import aboutUsImg from '@/assets/images/VJ Tax Consultancy Services About Us Page.jpg';
-import founderImg from '@/assets/images/Vijay Balieni.jpeg';
+import founderImg from '@/assets/images/Vijay Balineni.jpeg';
 import officeImg1 from '@/assets/images/VJ Tax Consulting Services Office 1.png';
 import officeImg2 from '@/assets/images/VJ Tax Consulting Services Office 2.png';
 import staffImg1 from '@/assets/images/VJ Tax Consulting Services Staff 1.png';
@@ -130,7 +130,7 @@ export function AboutPage() {
               </p>
 
               <p className="about-philosophy__desc">
-                Founded by Vijay Balieni, VJ Tax Consultancy Services operates with a strong commitment to professionalism, transparency, and accountability. We understand that every individual and business has different requirements, regulatory responsibilities, and operational challenges. And Therefore, our approach focuses on the understanding specific client needs and offering the relevant consultancy support aligning according to their business objectives.
+                Founded by Vijay Balineni, VJ Tax Consultancy Services operates with a strong commitment to professionalism, transparency, and accountability. We understand that every individual and business has different requirements, regulatory responsibilities, and operational challenges. And Therefore, our approach focuses on the understanding specific client needs and offering the relevant consultancy support aligning according to their business objectives.
               </p>
 
               <p className="about-philosophy__desc">
@@ -158,13 +158,13 @@ export function AboutPage() {
               <div className="about-founder-card__media">
                 <img
                   src={founderImg}
-                  alt="Vijay Balieni - Founder, VJ Tax Consultancy Services"
+                  alt="Vijay Balineni - Founder, VJ Tax Consultancy Services"
                   className="about-founder-card__img"
                   loading="eager"
                 />
               </div>
               <div className="about-founder-card__footer">
-                <div className="about-founder-card__name">Vijay Balieni</div>
+                <div className="about-founder-card__name">Vijay Balineni</div>
                 <div className="about-founder-card__role">Founder, VJ Tax Consultancy Services</div>
               </div>
             </div>
