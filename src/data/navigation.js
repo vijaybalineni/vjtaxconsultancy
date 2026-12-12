@@ -11,6 +11,7 @@ export const NAV_LINKS = [
     path: '/services',
     hasDropdown: true,
   },
+  { label: 'Blog', path: '/blog' },
   { label: 'Contact Us', path: '/contact' },
 ];
 
@@ -37,6 +38,7 @@ export const FOOTER_SECTIONS = {
   quickLinks: [
     { label: 'Home', path: '/' },
     { label: 'About Us', path: '/about-us' },
+    { label: 'Blog', path: '/blog' },
     { label: 'Contact Us', path: '/contact' },
     { label: 'Privacy Policy', path: '/privacy-policy' },
   ],

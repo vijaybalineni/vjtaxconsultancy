@@ -1,0 +1,108 @@
+.blog-article-hero {
+  background: radial-gradient(ellipse at top right, rgba(16, 185, 129, 0.16) 0%, transparent 55%), linear-gradient(155deg, var(--bg-dark) 0%, var(--bg-dark-secondary) 100%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  padding: var(--space-12) 0 var(--space-12);
+  color: var(--text-inverse);
+}
+
+.blog-article-hero__back {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--color-secondary-light);
+  font-size: var(--font-size-xs);
+  font-weight: 700;
+  margin-bottom: var(--space-6);
+}
+
+.blog-article-hero__category {
+  display: block;
+  color: var(--color-secondary-light);
+  font-size: var(--font-size-xs);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  margin-bottom: var(--space-3);
+}
+
+.blog-article-hero__title {
+  color: #fff;
+  font-size: clamp(2rem, 5vw, 3.25rem);
+  line-height: 1.12;
+  letter-spacing: -0.035em;
+  margin-bottom: var(--space-5);
+}
+
+.blog-article-hero__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-5);
+  color: var(--text-inverse-muted);
+  font-size: var(--font-size-xs);
+}
+
+.blog-article-hero__meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.blog-article__cover {
+  width: 100%;
+  max-height: 470px;
+  object-fit: cover;
+  border-radius: var(--radius-2xl);
+  border: 1px solid var(--border-hairline);
+  box-shadow: var(--shadow-xl);
+  margin: var(--space-10) 0;
+}
+
+.blog-article__content {
+  max-width: 760px;
+  margin: 0 auto var(--space-16);
+  color: var(--text-secondary);
+  font-size: var(--font-size-md);
+  line-height: 1.85;
+}
+
+.blog-article__lead {
+  color: var(--text-primary);
+  font-size: var(--font-size-lg);
+  line-height: 1.7;
+  padding-bottom: var(--space-6);
+  border-bottom: 1px solid var(--border-hairline);
+  margin-bottom: var(--space-8);
+}
+
+.blog-article__content h2 {
+  color: var(--text-primary);
+  font-size: var(--font-size-xl);
+  line-height: 1.35;
+  margin: var(--space-8) 0 var(--space-3);
+}
+
+.blog-article__content p {
+  margin-bottom: var(--space-5);
+}
+
+.blog-article__content ul {
+  margin: 0 0 var(--space-6) var(--space-6);
+  display: grid;
+  gap: var(--space-2);
+}
+
+.blog-article__cta {
+  background: var(--bg-surface-warm);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-2xl);
+  padding: var(--space-8);
+  margin-top: var(--space-10);
+  text-align: center;
+}
+
+.blog-article__cta h2 {
+  margin-top: 0;
+}
+
+.blog-article__cta p {
+  margin-bottom: var(--space-5);
+}

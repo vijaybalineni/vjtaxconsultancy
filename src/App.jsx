@@ -20,6 +20,12 @@ const ContactPage = lazy(() =>
 const PrivacyPolicyPage = lazy(() =>
   import('@/pages/PrivacyPolicy/PrivacyPolicyPage').then((m) => ({ default: m.PrivacyPolicyPage }))
 );
+const BlogPage = lazy(() =>
+  import('@/pages/Blog/BlogPage').then((m) => ({ default: m.BlogPage }))
+);
+const BlogArticlePage = lazy(() =>
+  import('@/pages/Blog/BlogArticlePage').then((m) => ({ default: m.BlogArticlePage }))
+);
 const NotFoundPage = lazy(() =>
   import('@/pages/NotFound/NotFoundPage').then((m) => ({ default: m.NotFoundPage }))
 );
@@ -52,6 +58,8 @@ export function App() {
                 <Route path="about" element={<Navigate to="/about-us" replace />} />
                 <Route path="services/:slug" element={<ServiceDetailPage />} />
                 <Route path="contact" element={<ContactPage />} />
+                <Route path="blog" element={<BlogPage />} />
+                <Route path="blog/:slug" element={<BlogArticlePage />} />
                 <Route path="privacy-policy" element={<PrivacyPolicyPage />} />
                 <Route path="*" element={<NotFoundPage />} />
               </Route>

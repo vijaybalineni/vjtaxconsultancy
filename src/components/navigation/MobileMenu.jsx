@@ -119,6 +119,18 @@ export function MobileMenu({ isOpen, onClose }) {
 
             <li>
               <NavLink
+                to="/blog"
+                onClick={onClose}
+                className={({ isActive }) =>
+                  `mobile-menu__link ${isActive ? 'mobile-menu__link--active' : ''}`
+                }
+              >
+                Blog
+              </NavLink>
+            </li>
+
+            <li>
+              <NavLink
                 to="/contact"
                 onClick={onClose}
                 className={({ isActive }) =>
