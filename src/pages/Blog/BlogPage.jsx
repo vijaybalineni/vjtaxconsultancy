@@ -2,7 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, CalendarDays, Clock3 } from 'lucide-react';
 import { SEO } from '@/components/common/SEO';
-import gstImage from '@/assets/images/VJ Tax Consultancy GST Services.avif';
+import { BLOG_POSTS } from '@/data/blogs';
 import './BlogPage.css';
 
 const BLOG_SCHEMA = {
@@ -10,7 +10,8 @@ const BLOG_SCHEMA = {
   '@type': 'Blog',
   name: 'VJ Tax Consultancy Blog',
   url: 'https://www.vjtaxconsultancypvtltd.in/blog',
-  description: 'Practical tax, GST, TDS and business compliance guidance for individuals and businesses in India.',
+  description:
+    'Practical tax, GST, TDS and business compliance guidance for individuals and businesses in India.',
 };
 
 export function BlogPage() {
@@ -38,38 +39,40 @@ export function BlogPage() {
       <section className="section">
         <div className="container">
           <div className="blog-grid">
-            <article className="blog-card">
-              <Link
-                to="/blog/gst-registration-checklist"
-                className="blog-card__media"
-                aria-label="Read GST Registration: A Complete Checklist"
-              >
-                <img
-                  src={gstImage}
-                  alt="GST registration checklist and compliance services"
-                  className="blog-card__image"
-                  loading="lazy"
-                />
-              </Link>
-              <div className="blog-card__body">
-                <span className="blog-card__category">GST</span>
-                <h2 className="blog-card__title">
-                  <Link to="/blog/gst-registration-checklist">
-                    GST Registration: A Complete Checklist for Businesses
-                  </Link>
-                </h2>
-                <p className="blog-card__excerpt">
-                  Learn when GST registration is required and the documents commonly needed for a smooth application process.
-                </p>
-                <div className="blog-card__meta">
-                  <span><CalendarDays size={14} /> 12 Dec 2026</span>
-                  <span><Clock3 size={14} /> 5 min read</span>
-                </div>
-                <Link to="/blog/gst-registration-checklist" className="blog-card__link">
-                  Read article <ArrowRight size={16} />
+            {BLOG_POSTS.map((post) => (
+              <article key={post.slug} className="blog-card">
+                <Link
+                  to={`/blog/${post.slug}`}
+                  className="blog-card__media"
+                  aria-label={`Read ${post.title}`}
+                >
+                  <img
+                    src={post.coverImage}
+                    alt={post.coverAlt}
+                    className="blog-card__image"
+                    loading="lazy"
+                  />
                 </Link>
-              </div>
-            </article>
+                <div className="blog-card__body">
+                  <span className="blog-card__category">{post.shortCategory}</span>
+                  <h2 className="blog-card__title">
+                    <Link to={`/blog/${post.slug}`}>{post.title}</Link>
+                  </h2>
+                  <p className="blog-card__excerpt">{post.excerpt}</p>
+                  <div className="blog-card__meta">
+                    <span>
+                      <CalendarDays size={14} aria-hidden="true" /> {post.publishedShort}
+                    </span>
+                    <span>
+                      <Clock3 size={14} aria-hidden="true" /> {post.readTime}
+                    </span>
+                  </div>
+                  <Link to={`/blog/${post.slug}`} className="blog-card__link">
+                    Read article <ArrowRight size={16} aria-hidden="true" />
+                  </Link>
+                </div>
+              </article>
+            ))}
           </div>
         </div>
       </section>
